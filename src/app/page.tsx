@@ -4,7 +4,9 @@ import { PieceImage } from "@/components/PieceImage";
 import { Placeholder } from "@/components/Placeholder";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
+import { HologramHandLazy, HologramHeadLazy } from "@/components/hologram/Lazy";
 import {
+  CATEGORIES,
   HOME_SELECTION,
   formatPrice,
   getProduct,
@@ -19,18 +21,76 @@ const TRUST = [
   { title: "30-day returns", body: "Unworn pieces, in original packaging." },
 ];
 
+function Arrow() {
+  return (
+    <svg className="hh-arrow" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
+      <path d="M0 5h24M19 1l5 4-5 4" fill="none" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const spotlight = getProduct(SPOTLIGHT_SLUG)!;
   const selection = HOME_SELECTION.map((s) => getProduct(s)!);
 
   return (
     <>
-      {/* Hero: image or short silent film, no text on top */}
-      <section className="hero">
-        <Placeholder label="Hero · Still life or 6–10s film" ratio="auto" className="hero-media" />
-        <Link href="/pieces" className="hero-cta t-label link">
-          View the pieces
-        </Link>
+      {/* Hero: wordmark, hologram hand, collection intro and categories */}
+      <section className="hh">
+        <HologramHandLazy className="hh-hand" />
+        <div className="hh-frame">
+          <h1 className="hh-mark">House of Livvy</h1>
+
+          <p className="hh-tagline">
+            Fine jewelry,
+            <br />
+            made to be worn
+          </p>
+
+          <div className="hh-intro">
+            <h2 className="hh-heading">
+              Collection
+              <br />
+              2026
+            </h2>
+            {/* Placeholder copy until the brand story is written. */}
+            <p className="hh-body">
+              Twelve pieces in gold and stone, each numbered and made to be worn every day.
+            </p>
+            <Link href="/pieces" className="hh-btn">
+              Discover <Arrow />
+            </Link>
+          </div>
+
+          <nav className="hh-cats" aria-label="Shop by category">
+            {CATEGORIES.map((c) => (
+              <Link key={c.id} href={`/pieces?c=${c.id}`}>
+                <span>{c.label}</span>
+                <Arrow />
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      {/* Earrings: hologram head with a swinging earring */}
+      <section className="hh-ear">
+        <HologramHeadLazy className="hh-ear-head" />
+        <div className="hh-ear-text">
+          <p className="t-label" style={{ margin: "0 0 20px" }}>
+            Earrings
+          </p>
+          <h2 className="hh-heading">
+            Made
+            <br />
+            to move
+          </h2>
+          {/* Placeholder copy until the brand story is written. */}
+          <p className="hh-body">Drops, studs and pavé that catch the light with every turn of the head.</p>
+          <Link href="/pieces?c=earrings" className="hh-btn">
+            Shop earrings <Arrow />
+          </Link>
+        </div>
       </section>
 
       {/* Spotlight: one piece */}

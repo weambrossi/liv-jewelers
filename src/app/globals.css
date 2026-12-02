@@ -7,6 +7,12 @@
   --green: #0f2a24;
   --well: #ebe6de; /* image placeholder fill, a step darker than bone */
 
+  /* Homepage hero */
+  --hh-bg: #c6beb2;
+  --hh-bg-light: #d2cbc1;
+  --hh-ink: #2a2622;
+  --hh-mark: #fffdf8;
+
   --content: 1120px;
   --pad: 40px;
   --header-h: 64px;
@@ -310,11 +316,24 @@ textarea.input {
   gap: 28px;
 }
 .header-logo {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 11;
   font-weight: 500;
-  font-size: 24px;
-  letter-spacing: 0.28em;
-  padding-left: 0.28em; /* balances trailing letter-spacing */
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em; /* balances trailing letter-spacing */
+  white-space: nowrap;
+  transition: opacity 200ms var(--ease);
+}
+/* Homepage: header floats over the hero, the big wordmark stands in for the logo. */
+.header.is-over-hero {
+  background: transparent;
+  color: var(--hh-ink);
+}
+.header.is-over-hero .header-logo {
+  opacity: 0;
+  pointer-events: none;
 }
 .header-right {
   display: flex;
@@ -331,7 +350,9 @@ textarea.input {
     display: inline-block;
   }
   .header-logo {
-    font-size: 20px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
   }
 }
 
@@ -650,25 +671,229 @@ textarea.input {
 }
 
 /* ---------- Home ---------- */
-.hero {
+.hh {
   position: relative;
-  height: calc(100svh - var(--header-h));
-  min-height: 480px;
-  max-height: 1000px;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  min-height: 100svh;
+  max-height: 1100px;
+  overflow: hidden;
+  color: var(--hh-ink);
+  background:
+    radial-gradient(ellipse 60% 70% at 52% 42%, var(--hh-bg-light), transparent 70%),
+    var(--hh-bg);
 }
-.hero-media {
+.hh-hand {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: min(760px, 70vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hh-hand canvas {
+  display: block;
+  width: 100%;
   height: 100%;
 }
-.hero-cta {
+.hh-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr;
+  min-height: calc(100svh - var(--header-h));
+  max-height: calc(1100px - var(--header-h));
+  padding: 0 var(--pad) 48px;
+}
+.hh-mark {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.04em 0 0.02em;
+  border-top: 1px solid rgb(255 255 255 / 0.55);
+  border-bottom: 1px solid rgb(255 255 255 / 0.55);
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 96;
+  font-weight: 500;
+  font-size: calc((100vw - 2 * var(--pad)) / 8.7);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hh-mark);
+}
+.hh-tagline {
+  grid-column: 2;
+  justify-self: end;
+  position: relative;
+  z-index: 2;
+  margin: 40px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 28;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.15;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.hh-intro,
+.hh-cats {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+}
+.hh-intro {
+  grid-column: 1;
+  grid-row: 3;
+  max-width: 320px;
+}
+.hh-heading {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 48;
+  font-weight: 500;
+  font-size: clamp(36px, 3.8vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.hh-body {
+  margin: 20px 0 32px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.hh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--hh-ink);
+  color: var(--hh-mark);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: gap 200ms var(--ease);
+}
+.hh-btn:hover {
+  gap: 18px;
+}
+.hh-cats {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  width: min(300px, 100%);
+  border-top: 1px solid rgb(42 38 34 / 0.25);
+}
+.hh-cats a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  border-bottom: 1px solid rgb(42 38 34 / 0.25);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hh-arrow {
+  flex: none;
+  transition: transform 200ms var(--ease);
+}
+.hh-cats a:hover .hh-arrow {
+  transform: translateX(4px);
+}
+
+.hh-ear {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  min-height: 100svh;
+  max-height: 1100px;
+  overflow: hidden;
+  color: var(--hh-ink);
+  background:
+    radial-gradient(ellipse 50% 60% at 32% 50%, var(--hh-bg-light), transparent 70%),
+    var(--hh-bg);
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+}
+.hh-ear-head {
+  position: relative;
+  height: 100%;
+  min-height: 620px;
+}
+.hh-ear-head canvas {
   position: absolute;
-  left: var(--pad);
-  bottom: 40px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.hero .ph-label {
-  left: auto;
-  right: var(--pad);
-  bottom: 40px;
+.hh-ear-text {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  padding: 0 var(--pad);
 }
+.footer-credits {
+  grid-column: 1 / -1;
+  margin: 16px 0 0;
+  font-size: 11px;
+}
+
+@media (max-width: 860px) {
+  .hh {
+    max-height: none;
+  }
+  .hh-hand {
+    width: 100%;
+    top: 6%;
+    bottom: 0;
+  }
+  .hh-frame {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    max-height: none;
+    padding-bottom: 32px;
+  }
+  .hh-tagline {
+    grid-column: 1;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .hh-intro {
+    grid-column: 1;
+    grid-row: 4;
+    max-width: none;
+  }
+  .hh-heading {
+    font-size: 32px;
+  }
+  .hh-body {
+    max-width: 300px;
+    margin: 12px 0 20px;
+  }
+  .hh-ear {
+    grid-template-columns: 1fr;
+    align-items: start;
+    max-height: none;
+    padding-bottom: 48px;
+  }
+  .hh-ear-head {
+    min-height: 0;
+    height: 62svh;
+  }
+  /* Categories live on the Pieces page; the hero stays to wordmark, hand and one button. */
+  .hh-cats {
+    display: none;
+  }
+}
+
 
 .spotlight {
   display: grid;

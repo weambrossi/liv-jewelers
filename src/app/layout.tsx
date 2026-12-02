@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
@@ -14,6 +14,15 @@ const serif = Cormorant_Garamond({
   display: "swap",
 });
 
+// Wordmark and hero display type. High-contrast at large optical sizes.
+const display = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 const sans = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -22,7 +31,7 @@ const sans = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Liv", template: "%s — Liv" },
+  title: { default: "House of Livvy", template: "%s — House of Livvy" },
   description: "Twelve pieces of fine jewelry.",
 };
 
@@ -32,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>

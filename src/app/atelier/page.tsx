@@ -35,7 +35,7 @@ export default function AtelierPage() {
             Atelier
           </p>
           <p className="t-title" style={{ maxWidth: 760, margin: "0 auto" }}>
-            [Brand story, under 150 words. Who founded Liv, where the pieces are made, and what the twelve have in
+            [Brand story, under 150 words. Who founded House of Livvy, where the pieces are made, and what the twelve have in
             common.]
           </p>
         </div>
