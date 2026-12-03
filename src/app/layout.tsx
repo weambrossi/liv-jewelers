@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter, Josefin_Sans, Playfair_Display } from "next/font/google";
-import { CartProvider } from "@/components/CartContext";
-import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./globals.css";
@@ -72,12 +70,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>
         </noscript>
-        <CartProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

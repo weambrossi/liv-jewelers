@@ -5,6 +5,8 @@ const LINKS = [
   { href: "/atelier", label: "Atelier" },
   { href: "/care", label: "Care" },
   { href: "/care#shipping", label: "Shipping & returns" },
+  { href: "/request", label: "Request a piece" },
+  { href: "/visit", label: "Visit" },
   { href: "/contact", label: "Contact" },
   { href: "https://instagram.com", label: "Instagram" },
 ];

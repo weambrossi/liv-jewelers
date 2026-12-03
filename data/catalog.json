@@ -1,0 +1,1070 @@
+{
+  "entries": [
+    {
+      "id": "8ff16aea",
+      "mode": "existing",
+      "targetSlug": "marquise-ring",
+      "status": "published",
+      "source": "/images/generated/8ff16aea/source.webp",
+      "product": {
+        "slug": "marquise-ring",
+        "name": "Marquise Ring",
+        "type": "3ct marquise cut",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 360,
+        "description": "A 3ct marquise-cut moissanite on a pavé band, made for maximum brilliance and an elegant, elongated look.",
+        "details": [
+          "Moissanite, 3ct marquise cut, VVS1, D colour",
+          "Pavé band",
+          "925 sterling silver"
+        ]
+      },
+      "shots": [
+        {
+          "id": "629f97a0",
+          "file": "/images/generated/8ff16aea/629f97a0.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 3ct marquise cut from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0383955,
+          "createdAt": "2026-12-03T21:06:11.826Z"
+        },
+        {
+          "id": "b21319fe",
+          "file": "/images/generated/8ff16aea/b21319fe.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 3ct marquise cut from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.039138,
+          "createdAt": "2026-12-03T21:06:19.967Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:39.148Z",
+      "updatedAt": "2026-12-03T21:07:19.850Z",
+      "publishedAt": "2026-12-03T21:07:19.850Z"
+    },
+    {
+      "id": "ed23bf80",
+      "mode": "existing",
+      "targetSlug": "heart-eternity-band",
+      "status": "published",
+      "source": "/images/generated/ed23bf80/source.webp",
+      "product": {
+        "slug": "heart-eternity-band",
+        "name": "Eternity Band",
+        "type": "Moissanite eternity band",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 280,
+        "description": "Brilliant moissanite set in 925 sterling silver for a diamond-like shine from every angle. Several styles, each sold separately.",
+        "details": [
+          "Moissanite, VVS1, D colour",
+          "Genuine 925 sterling silver",
+          "Made for stacking",
+          "Sold separately"
+        ]
+      },
+      "shots": [
+        {
+          "id": "d1dca3fd",
+          "file": "/images/generated/ed23bf80/d1dca3fd.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Moissanite eternity band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0384765,
+          "createdAt": "2026-12-03T21:05:59.312Z"
+        },
+        {
+          "id": "0ccb3452",
+          "file": "/images/generated/ed23bf80/0ccb3452.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Moissanite eternity band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038409,
+          "createdAt": "2026-12-03T21:06:07.788Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:39.024Z",
+      "updatedAt": "2026-12-03T21:07:19.816Z",
+      "publishedAt": "2026-12-03T21:07:19.816Z"
+    },
+    {
+      "id": "a119507e",
+      "mode": "existing",
+      "targetSlug": "baguette-cushion-studs",
+      "status": "published",
+      "source": "/images/generated/a119507e/source.webp",
+      "product": {
+        "slug": "baguette-cushion-studs",
+        "name": "Baguette Cushion Studs",
+        "type": "Gold vermeil statement studs",
+        "tone": "gold",
+        "category": "earrings",
+        "metal": "gold-vermeil",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 340,
+        "description": "Cushion-square statement studs with baguette and round moissanite that catch the light from every angle.",
+        "details": [
+          "Moissanite, VVS1, D colour",
+          "Baguette and round cut",
+          "Gold vermeil",
+          "Screw backs",
+          "Sold as a pair"
+        ]
+      },
+      "shots": [
+        {
+          "id": "2b2ff338",
+          "file": "/images/generated/a119507e/2b2ff338.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Gold vermeil statement studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0384765,
+          "createdAt": "2026-12-03T21:05:55.292Z"
+        },
+        {
+          "id": "08779520",
+          "file": "/images/generated/a119507e/08779520.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Gold vermeil statement studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038424,
+          "createdAt": "2026-12-03T21:06:03.353Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.897Z",
+      "updatedAt": "2026-12-03T21:07:19.744Z",
+      "publishedAt": "2026-12-03T21:07:19.744Z"
+    },
+    {
+      "id": "1438b035",
+      "mode": "existing",
+      "targetSlug": "radiant-halo-ring",
+      "status": "published",
+      "source": "/images/generated/1438b035/source.webp",
+      "product": {
+        "slug": "radiant-halo-ring",
+        "name": "Radiant Halo Ring",
+        "type": "2ct radiant cut, halo",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 320,
+        "description": "An elongated radiant-cut center surrounded by a sparkling halo, with brilliance, fire and a luxurious look.",
+        "details": [
+          "Moissanite, 2ct radiant cut, VVS1, D colour",
+          "Halo setting",
+          "Sterling silver"
+        ]
+      },
+      "shots": [
+        {
+          "id": "240daff7",
+          "file": "/images/generated/1438b035/240daff7.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct radiant cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0387045,
+          "createdAt": "2026-12-03T21:05:42.555Z"
+        },
+        {
+          "id": "e7b25fb0",
+          "file": "/images/generated/1438b035/e7b25fb0.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct radiant cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038982,
+          "createdAt": "2026-12-03T21:05:51.103Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.771Z",
+      "updatedAt": "2026-12-03T21:07:19.675Z",
+      "publishedAt": "2026-12-03T21:07:19.675Z"
+    },
+    {
+      "id": "d8e3f770",
+      "mode": "existing",
+      "targetSlug": "pave-eternity-ring",
+      "status": "published",
+      "source": "/images/generated/d8e3f770/source.webp",
+      "product": {
+        "slug": "pave-eternity-ring",
+        "name": "Pavé Eternity Ring",
+        "type": "Moissanite eternity band",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 220,
+        "description": "Moissanite set all the way around: continuous sparkle for infinite love, endless beauty and forever.",
+        "details": [
+          "Moissanite, VVS1, D colour",
+          "Sterling silver, rhodium finish",
+          "Tarnish-resistant with proper care",
+          "Made for stacking or wearing alone"
+        ]
+      },
+      "shots": [
+        {
+          "id": "b9049719",
+          "file": "/images/generated/d8e3f770/b9049719.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Moissanite eternity band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.039474,
+          "createdAt": "2026-12-03T21:05:37.918Z"
+        },
+        {
+          "id": "989325cc",
+          "file": "/images/generated/d8e3f770/989325cc.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Moissanite eternity band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "rejected",
+          "cost": 0.038979,
+          "createdAt": "2026-12-03T21:05:47.080Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.645Z",
+      "updatedAt": "2026-12-03T21:07:19.662Z",
+      "publishedAt": "2026-12-03T21:07:19.662Z"
+    },
+    {
+      "id": "f4240f6f",
+      "mode": "existing",
+      "targetSlug": "cushion-halo-ring",
+      "status": "published",
+      "source": "/images/generated/f4240f6f/source.webp",
+      "product": {
+        "slug": "cushion-halo-ring",
+        "name": "Cushion Halo Ring",
+        "type": "2ct cushion cut, halo",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 300,
+        "description": "A cushion-cut center inside a sparkling halo, with accent stones along the band. An engagement-style setting.",
+        "details": [
+          "Moissanite, 2ct cushion cut, VVS1, D colour",
+          "Halo and accent stones on the band",
+          "925 sterling silver"
+        ]
+      },
+      "shots": [
+        {
+          "id": "c623037c",
+          "file": "/images/generated/f4240f6f/c623037c.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct cushion cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0388845,
+          "createdAt": "2026-12-03T21:04:48.307Z"
+        },
+        {
+          "id": "d95c05b8",
+          "file": "/images/generated/f4240f6f/d95c05b8.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct cushion cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038427,
+          "createdAt": "2026-12-03T21:05:34.184Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.360Z",
+      "updatedAt": "2026-12-03T21:07:19.639Z",
+      "publishedAt": "2026-12-03T21:07:19.639Z"
+    },
+    {
+      "id": "033426e4",
+      "mode": "existing",
+      "targetSlug": "tennis-bracelet",
+      "status": "published",
+      "source": "/images/generated/033426e4/source.webp",
+      "product": {
+        "slug": "tennis-bracelet",
+        "name": "Tennis Bracelet",
+        "type": "3mm moissanite, 7\"",
+        "tone": "silver",
+        "category": "bracelets",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 280,
+        "description": "Moissanite set continuously along a sleek sterling silver line, with fire and shine from every angle.",
+        "details": [
+          "Moissanite, VVS1, D colour",
+          "3mm stones",
+          "7\" length",
+          "Solid 925 sterling silver",
+          "Secure clasp"
+        ]
+      },
+      "shots": [
+        {
+          "id": "6b6b36e3",
+          "file": "/images/generated/033426e4/6b6b36e3.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "wrist",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 3mm moissanite, 7\" from the reference photo worn on a woman's wrist. Close-up of the wrist and hand resting gracefully, the bracelet sitting naturally around the wrist.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038472,
+          "createdAt": "2026-12-03T21:04:45.940Z"
+        },
+        {
+          "id": "53e4f7f0",
+          "file": "/images/generated/033426e4/53e4f7f0.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "wrist",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 3mm moissanite, 7\" from the reference photo worn on a woman's wrist. Close-up of the wrist and hand resting gracefully, the bracelet sitting naturally around the wrist.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0385695,
+          "createdAt": "2026-12-03T21:04:46.632Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.232Z",
+      "updatedAt": "2026-12-03T21:07:19.630Z",
+      "publishedAt": "2026-12-03T21:07:19.630Z"
+    },
+    {
+      "id": "88f93160",
+      "mode": "existing",
+      "targetSlug": "charm-bracelet",
+      "status": "published",
+      "source": "/images/generated/88f93160/source.webp",
+      "product": {
+        "slug": "charm-bracelet",
+        "name": "Celestial Charm Bracelet",
+        "type": "Charm bracelet",
+        "tone": "silver",
+        "category": "bracelets",
+        "metal": "sterling-silver",
+        "stones": [
+          "pearl",
+          "set-stones"
+        ],
+        "price": 150,
+        "description": "A delicate chain with dangling charms: a cross, a star, a crescent moon, a polished heart, pearl accents and sparkling stones.",
+        "details": [
+          "925 sterling silver",
+          "VVS1 D moissanite charms",
+          "Adjustable chain, lobster clasp"
+        ]
+      },
+      "shots": [
+        {
+          "id": "2fa7a645",
+          "file": "/images/generated/88f93160/2fa7a645.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "wrist",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Charm bracelet from the reference photo worn on a woman's wrist. Close-up of the wrist and hand resting gracefully, the bracelet sitting naturally around the wrist.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038085,
+          "createdAt": "2026-12-03T21:05:19.253Z"
+        },
+        {
+          "id": "4382883d",
+          "file": "/images/generated/88f93160/4382883d.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "wrist",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Charm bracelet from the reference photo worn on a woman's wrist. Close-up of the wrist and hand resting gracefully, the bracelet sitting naturally around the wrist.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0384825,
+          "createdAt": "2026-12-03T21:05:27.734Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:38.001Z",
+      "updatedAt": "2026-12-03T21:07:19.622Z",
+      "publishedAt": "2026-12-03T21:07:19.622Z"
+    },
+    {
+      "id": "df1202a6",
+      "mode": "existing",
+      "targetSlug": "figaro-chain",
+      "status": "published",
+      "source": "/images/generated/df1202a6/source.webp",
+      "product": {
+        "slug": "figaro-chain",
+        "name": "Italian Figaro Chain",
+        "type": "22\" figaro chain, 3mm",
+        "tone": "silver",
+        "category": "necklaces",
+        "metal": "sterling-silver",
+        "stones": [
+          "none"
+        ],
+        "price": 180,
+        "description": "Classic figaro links, alternating short and long, with a diamond-cut finish. Made in Italy.",
+        "details": [
+          "Genuine 925 sterling silver",
+          "Made in Italy",
+          "Diamond-cut, high polish",
+          "22\" length, 3mm wide"
+        ]
+      },
+      "shots": [
+        {
+          "id": "3c33c0f6",
+          "file": "/images/generated/df1202a6/3c33c0f6.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 22\" figaro chain, 3mm from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0389895,
+          "createdAt": "2026-12-03T21:05:18.287Z"
+        },
+        {
+          "id": "05ac9854",
+          "file": "/images/generated/df1202a6/05ac9854.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 22\" figaro chain, 3mm from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038952,
+          "createdAt": "2026-12-03T21:05:26.528Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:37.862Z",
+      "updatedAt": "2026-12-03T21:07:19.559Z",
+      "publishedAt": "2026-12-03T21:07:19.559Z"
+    },
+    {
+      "id": "14f1aedd",
+      "mode": "existing",
+      "targetSlug": "double-halo-ring",
+      "status": "published",
+      "source": "/images/generated/14f1aedd/source.webp",
+      "product": {
+        "slug": "double-halo-ring",
+        "name": "Double Halo Ring",
+        "type": "Round moissanite, double halo",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 260,
+        "description": "A round center inside a double halo of accent stones, made to catch the light from every angle.",
+        "details": [
+          "Moissanite, VVS1, D colour",
+          "Round center, double halo",
+          "Genuine 925 sterling silver"
+        ]
+      },
+      "shots": [
+        {
+          "id": "a89649ea",
+          "file": "/images/generated/14f1aedd/a89649ea.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Round moissanite, double halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0380145,
+          "createdAt": "2026-12-03T21:04:45.119Z"
+        },
+        {
+          "id": "287cc24c",
+          "file": "/images/generated/14f1aedd/287cc24c.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the Round moissanite, double halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0386745,
+          "createdAt": "2026-12-03T21:04:46.376Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:37.704Z",
+      "updatedAt": "2026-12-03T21:07:19.538Z",
+      "publishedAt": "2026-12-03T21:07:19.538Z"
+    },
+    {
+      "id": "49a96f45",
+      "mode": "existing",
+      "targetSlug": "heart-solitaire-ring",
+      "status": "published",
+      "source": "/images/generated/49a96f45/source.webp",
+      "product": {
+        "slug": "heart-solitaire-ring",
+        "name": "Heart Solitaire Ring",
+        "type": "2ct heart, twisted rope band",
+        "tone": "gold",
+        "category": "rings",
+        "metal": "gold-vermeil",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 240,
+        "description": "A heart-shaped moissanite in a classic prong setting on a twisted rope-style band. Romantic and timeless.",
+        "details": [
+          "Moissanite, 2ct heart, VVS1, D colour",
+          "925 sterling silver, gold vermeil finish",
+          "Twisted rope band"
+        ]
+      },
+      "shots": [
+        {
+          "id": "1e3e04cf",
+          "file": "/images/generated/49a96f45/1e3e04cf.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct heart, twisted rope band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038241,
+          "createdAt": "2026-12-03T21:04:45.473Z"
+        },
+        {
+          "id": "a0e90968",
+          "file": "/images/generated/49a96f45/a0e90968.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct heart, twisted rope band from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038331,
+          "createdAt": "2026-12-03T21:04:46.049Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:37.570Z",
+      "updatedAt": "2026-12-03T21:07:19.329Z",
+      "publishedAt": "2026-12-03T21:07:19.329Z"
+    },
+    {
+      "id": "7012189f",
+      "mode": "existing",
+      "targetSlug": "cross-pendant",
+      "status": "published",
+      "source": "/images/generated/7012189f/source.webp",
+      "product": {
+        "slug": "cross-pendant",
+        "name": "Tennis Cross Pendant",
+        "type": "1ct moissanite pendant",
+        "tone": "silver",
+        "category": "necklaces",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 190,
+        "description": "Round-cut moissanite in a classic tennis-style cross, with exceptional brilliance and a diamond-like sparkle.",
+        "details": [
+          "Genuine moissanite, 1ct total, VVS1, D colour",
+          "Round brilliant cut",
+          "925 sterling silver, rhodium finish",
+          "Pendant only"
+        ]
+      },
+      "shots": [
+        {
+          "id": "6a808e0d",
+          "file": "/images/generated/7012189f/6a808e0d.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1ct moissanite pendant from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038796,
+          "createdAt": "2026-12-03T21:04:46.153Z"
+        },
+        {
+          "id": "a4856bc6",
+          "file": "/images/generated/7012189f/a4856bc6.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1ct moissanite pendant from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0383985,
+          "createdAt": "2026-12-03T21:04:46.789Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:37.204Z",
+      "updatedAt": "2026-12-03T21:07:19.310Z",
+      "publishedAt": "2026-12-03T21:07:19.310Z"
+    },
+    {
+      "id": "bd9051a7",
+      "mode": "existing",
+      "targetSlug": "curb-chain",
+      "status": "published",
+      "source": "/images/generated/bd9051a7/source.webp",
+      "product": {
+        "slug": "curb-chain",
+        "name": "Diamond-Cut Curb Chain",
+        "type": "18\" curb link chain",
+        "tone": "silver",
+        "category": "necklaces",
+        "metal": "sterling-silver",
+        "stones": [
+          "none"
+        ],
+        "price": 160,
+        "description": "Diamond-cut curb links in 925 sterling silver with a polished rhodium finish that catches the light from every angle.",
+        "details": [
+          "925 sterling silver",
+          "Rhodium finish",
+          "Diamond-cut curb links",
+          "18\" length"
+        ]
+      },
+      "shots": [
+        {
+          "id": "62ec7916",
+          "file": "/images/generated/bd9051a7/62ec7916.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 18\" curb link chain from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038406,
+          "createdAt": "2026-12-03T21:04:37.831Z"
+        },
+        {
+          "id": "891a8c0b",
+          "file": "/images/generated/bd9051a7/891a8c0b.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 18\" curb link chain from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038856,
+          "createdAt": "2026-12-03T21:05:10.897Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.954Z",
+      "updatedAt": "2026-12-03T21:07:19.166Z",
+      "publishedAt": "2026-12-03T21:07:19.166Z"
+    },
+    {
+      "id": "f0bdcf5e",
+      "mode": "existing",
+      "targetSlug": "emerald-cut-studs",
+      "status": "published",
+      "source": "/images/generated/f0bdcf5e/source.webp",
+      "product": {
+        "slug": "emerald-cut-studs",
+        "name": "Asscher Cut Studs",
+        "type": "1.5ct moissanite studs",
+        "tone": "silver",
+        "category": "earrings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 260,
+        "description": "A square shape with step-cut facets, set in four prongs: sophisticated brilliance and timeless luxury.",
+        "details": [
+          "Genuine moissanite, Asscher cut",
+          "1.5ct total weight (0.75ct each)",
+          "Solid 925 sterling silver",
+          "Screw backs"
+        ]
+      },
+      "shots": [
+        {
+          "id": "2c46dc10",
+          "file": "/images/generated/f0bdcf5e/2c46dc10.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1.5ct moissanite studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0381,
+          "createdAt": "2026-12-03T21:04:37.161Z"
+        },
+        {
+          "id": "69fe102b",
+          "file": "/images/generated/f0bdcf5e/69fe102b.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1.5ct moissanite studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0380625,
+          "createdAt": "2026-12-03T21:05:09.347Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.954Z",
+      "updatedAt": "2026-12-03T21:07:19.138Z",
+      "publishedAt": "2026-12-03T21:07:19.138Z"
+    },
+    {
+      "id": "f291bd7a",
+      "mode": "existing",
+      "targetSlug": "flower-cluster-studs",
+      "status": "published",
+      "source": "/images/generated/f291bd7a/source.webp",
+      "product": {
+        "slug": "flower-cluster-studs",
+        "name": "Asscher Flower Studs",
+        "type": "0.50ct moissanite cluster studs",
+        "tone": "silver",
+        "category": "earrings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 220,
+        "description": "An Asscher-cut center stone surrounded by sparkling round stones in a delicate floral design.",
+        "details": [
+          "Moissanite, 0.50ct",
+          "Asscher-cut center, floral cluster halo",
+          "925 sterling silver",
+          "Prong setting",
+          "Screw backs"
+        ]
+      },
+      "shots": [
+        {
+          "id": "de71a59a",
+          "file": "/images/generated/f291bd7a/de71a59a.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.50ct moissanite cluster studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "rejected",
+          "cost": 0.038448,
+          "createdAt": "2026-12-03T21:04:37.131Z"
+        },
+        {
+          "id": "385a3518",
+          "file": "/images/generated/f291bd7a/385a3518.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.50ct moissanite cluster studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "rejected",
+          "cost": 0.0386955,
+          "createdAt": "2026-12-03T21:04:38.220Z"
+        },
+        {
+          "id": "8115dbb2",
+          "file": "/images/generated/f291bd7a/8115dbb2.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.50ct moissanite cluster studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.\n\nAdditional direction: The center is ONE large square princess-cut stone with sharp corners, set on point like a diamond shape, surrounded by a ring of small round stones that form a flower. The square center stone must be clearly visible.",
+          "status": "approved",
+          "cost": 0.0388275,
+          "createdAt": "2026-12-03T21:07:28.683Z"
+        },
+        {
+          "id": "edc41a5a",
+          "file": "/images/generated/f291bd7a/edc41a5a.png",
+          "model": "google/gemini-3-pro-image",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.50ct moissanite cluster studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.\n\nAdditional direction: The center is ONE large square princess-cut stone with sharp corners, set on point like a diamond shape, surrounded by a ring of small round stones that form a flower. The square center stone must be clearly visible.",
+          "status": "approved",
+          "cost": 0.13932,
+          "createdAt": "2026-12-03T21:07:37.011Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.953Z",
+      "updatedAt": "2026-12-03T21:07:48.230Z",
+      "publishedAt": "2026-12-03T21:07:48.230Z"
+    },
+    {
+      "id": "1b52bd33",
+      "mode": "existing",
+      "targetSlug": "solitaire-studs",
+      "status": "published",
+      "source": "/images/generated/1b52bd33/source.webp",
+      "product": {
+        "slug": "solitaire-studs",
+        "name": "Round Solitaire Studs",
+        "type": "0.25ct moissanite studs",
+        "tone": "gold",
+        "category": "earrings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 190,
+        "description": "Classic round-cut moissanite studs in a delicate four-prong setting.",
+        "details": [
+          "Moissanite, 0.25ct, round brilliant",
+          "925 sterling silver",
+          "Sterling silver or gold vermeil finish",
+          "Push backs"
+        ]
+      },
+      "shots": [
+        {
+          "id": "01b72c27",
+          "file": "/images/generated/1b52bd33/01b72c27.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.25ct moissanite studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0384465,
+          "createdAt": "2026-12-03T21:04:36.900Z"
+        },
+        {
+          "id": "a22c064e",
+          "file": "/images/generated/1b52bd33/a22c064e.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.25ct moissanite studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038724,
+          "createdAt": "2026-12-03T21:04:37.691Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.953Z",
+      "updatedAt": "2026-12-03T21:07:19.125Z",
+      "publishedAt": "2026-12-03T21:07:19.125Z"
+    },
+    {
+      "id": "a6283fda",
+      "mode": "existing",
+      "targetSlug": "cross-necklace",
+      "status": "published",
+      "source": "/images/generated/a6283fda/source.webp",
+      "product": {
+        "slug": "cross-necklace",
+        "name": "Moissanite Cross Necklace",
+        "type": "2ct tennis-style cross",
+        "tone": "silver",
+        "category": "necklaces",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 260,
+        "description": "Round-cut moissanite set in a classic tennis-style cross, with a hidden bail so the stones take center stage.",
+        "details": [
+          "Genuine moissanite, 2ct total, VVS1, D colour",
+          "925 sterling silver, rhodium finish",
+          "Hidden bail",
+          "Chain included, 16–18\" adjustable"
+        ]
+      },
+      "shots": [
+        {
+          "id": "48f444c2",
+          "file": "/images/generated/a6283fda/48f444c2.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct tennis-style cross from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0394185,
+          "createdAt": "2026-12-03T21:04:38.490Z"
+        },
+        {
+          "id": "67be0107",
+          "file": "/images/generated/a6283fda/67be0107.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "neck",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 2ct tennis-style cross from the reference photo worn around a woman's neck. Close-up of the neck, collarbones and upper chest with a simple open neckline. The chain drapes naturally with gravity and the pendant rests on the skin.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.0396135,
+          "createdAt": "2026-12-03T21:04:38.633Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.951Z",
+      "updatedAt": "2026-12-03T21:07:19.212Z",
+      "publishedAt": "2026-12-03T21:07:19.212Z"
+    },
+    {
+      "id": "494f27bf",
+      "mode": "existing",
+      "targetSlug": "heart-pave-studs",
+      "status": "published",
+      "source": "/images/generated/494f27bf/source.webp",
+      "product": {
+        "slug": "heart-pave-studs",
+        "name": "Heart Studs",
+        "type": "0.75ct moissanite pavé studs",
+        "tone": "silver",
+        "category": "earrings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 240,
+        "description": "A double-heart design with shimmering pavé stones, for everyday elegance or special occasions.",
+        "details": [
+          "Moissanite, 0.75ct",
+          "Double heart, pavé setting",
+          "925 sterling silver",
+          "Screw backs"
+        ]
+      },
+      "shots": [
+        {
+          "id": "57ee78f6",
+          "file": "/images/generated/494f27bf/57ee78f6.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.75ct moissanite pavé studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038277,
+          "createdAt": "2026-12-03T21:04:37.370Z"
+        },
+        {
+          "id": "9fefea24",
+          "file": "/images/generated/494f27bf/9fefea24.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "ear",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 0.75ct moissanite pavé studs from the reference photo worn on a woman's earlobe. Close-up three-quarter profile of the ear and jawline, hair tucked behind the ear. The earring sits on the lobe at a natural angle.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038907,
+          "createdAt": "2026-12-03T21:04:37.556Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:04:28.944Z",
+      "updatedAt": "2026-12-03T21:07:19.155Z",
+      "publishedAt": "2026-12-03T21:07:19.155Z"
+    },
+    {
+      "id": "747e626d",
+      "mode": "existing",
+      "targetSlug": "halo-ring",
+      "status": "published",
+      "source": "/images/generated/747e626d/source.jpg",
+      "product": {
+        "slug": "halo-ring",
+        "name": "Princess Cut Ring",
+        "type": "1ct princess cut, halo",
+        "tone": "silver",
+        "category": "rings",
+        "metal": "sterling-silver",
+        "stones": [
+          "set-stones"
+        ],
+        "price": 320,
+        "description": "A square princess-cut moissanite, D colour and VVS1 clarity, with exceptional brilliance, fire and sparkle.",
+        "details": [
+          "Genuine moissanite, 1ct princess cut",
+          "D colour (colourless), VVS1",
+          "Solid 925 sterling silver"
+        ]
+      },
+      "shots": [
+        {
+          "id": "b2101e54",
+          "file": "/images/generated/747e626d/b2101e54.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1ct princess cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "approved",
+          "cost": 0.038412,
+          "createdAt": "2026-12-03T21:03:13.803Z"
+        },
+        {
+          "id": "ed8bd5d6",
+          "file": "/images/generated/747e626d/ed8bd5d6.jpg",
+          "model": "google/gemini-nano-banana-2.1",
+          "placement": "hand",
+          "scene": "ivory",
+          "skin": "any",
+          "prompt": "Photograph the 1ct princess cut, halo from the reference photo worn on the ring finger of a woman's hand. Close-up of the hand in a relaxed, graceful pose, fingers softly curved, natural short manicured nails. The ring wraps around the finger correctly, with the band passing behind it.\n\nThe jewelry piece in the reference photo must be reproduced exactly: same metal colour and finish, the same number, shape, cut, size and arrangement of stones, the same setting, prongs, links and proportions. Do not redesign, simplify, add or remove any stone or detail. Scale it realistically to the body. It is the only jewelry visible.\n\nSeamless warm ivory backdrop (#f4efdf), soft diffused studio light, gentle shadows.\n\nPhotorealistic luxury jewelry campaign photograph, macro lens, shallow depth of field, the jewelry in crisp sharp focus, true-to-life skin texture. No text, no watermark, no logo. Vertical 4:5 portrait framing.",
+          "status": "rejected",
+          "cost": 0.0387645,
+          "createdAt": "2026-12-03T21:03:13.925Z"
+        }
+      ],
+      "createdAt": "2026-12-03T21:03:01.392Z",
+      "updatedAt": "2026-12-03T21:04:17.176Z",
+      "publishedAt": "2026-12-03T21:04:17.175Z"
+    }
+  ]
+}

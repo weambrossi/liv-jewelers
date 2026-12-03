@@ -28,6 +28,16 @@ npm run build      # production build
 - **Checkout:** `/checkout` is a stub that shows the order flow. Connect Shopify (or Stripe) and point the bag's Checkout button at it.
 - **Forms:** newsletter, contact and "Notify me" show a confirmation but don't send anything yet.
 
+## Admin studio (`/admin`)
+
+Upload a photo of a piece, generate on-body images (hand, ear, neck, wrist or a studio still) through OpenRouter, approve them, and publish as a new product or as extra shots for an existing one.
+
+1. Put your key in `.env.local`: `OPENROUTER_API_KEY=sk-or-...` (optional: `OPENROUTER_COPY_MODEL` for the "Draft with AI" copy).
+2. `npm run dev` and open http://localhost:3000/admin. The studio only exists in dev.
+3. Published work is saved to `data/catalog.json` and `public/images/generated/`. Commit both and deploy to put it live.
+
+Models, placements, scenes and the prompt live in `src/lib/tryon.ts`.
+
 ## Docs
 
 - `docs/design-brief.md`: research, structure, chosen direction
