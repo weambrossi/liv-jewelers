@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter, Josefin_Sans, Playfair_Display } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
@@ -48,18 +48,26 @@ const inter = Inter({
   display: "swap",
 });
 
+// Header navigation: geometric, Art Deco caps.
+const deco = Josefin_Sans({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-deco",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: { default: "House of Livvy", template: "%s — House of Livvy" },
   description: "Twelve pieces of fine jewelry.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#062a1d",
+  themeColor: "#092c21",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable} ${inter.variable} ${editorial.variable}`}>
+    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable} ${inter.variable} ${editorial.variable} ${deco.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>

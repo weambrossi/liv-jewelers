@@ -2,29 +2,28 @@
    site was bone on ink: --bone is still "the page background" and --ink
    "the main text", now deep green and ivory. */
 :root {
-  --bone: #062a1d; /* page background */
-  --ink: #f3eee2; /* main text */
+  --bone: #092c21; /* page background: forest green */
+  --ink: #f4efdf; /* main text: warm ivory */
   --muted: #a8b6a4; /* secondary text, 7:1 on the background */
-  --line: #24473a; /* hairlines */
-  --well: #0c3426; /* image placeholder fill, a step lighter than the background */
+  --line: #26493b; /* hairlines */
+  --well: #0f3528; /* image placeholder fill, a step lighter than the background */
 
-  /* Electric citrus accents. Chartreuse leads; tangerine and mint are for
-     small touches so the green stays the main color. */
-  --citrus: #d4f25e; /* chartreuse */
-  --tangerine: #ff9f43;
-  --mint: #7fe3c4;
-  --green: var(--citrus); /* accent: primary buttons and focus ring */
+  /* Muted accents: champagne leads; jade and olive are for small touches. */
+  --ivory: #f4efdf;
+  --champagne: #d4ae72;
+  --jade: #9bd4bd;
+  --olive: #a8bb7e;
+  --green: var(--champagne); /* accent: primary buttons and focus ring */
 
   /* Homepage hero */
-  --hh-bg: #062a1d;
-  --hh-bg-light: #0d3a29;
-  --hh-ink: #f3eee2;
-  --hh-mark: #f6f1e4;
-  --hh-livvy: var(--mint); /* "Livvy" */
-  --hh-of: var(--tangerine); /* "of" */
-  --hh-accent: var(--citrus); /* rules, underlines */
-  --hh-hover: var(--tangerine); /* category link hover */
-  --hh-accent-line: var(--citrus); /* hairlines and curves */
+  --hh-bg: #092c21;
+  --hh-bg-light: #10392b;
+  --hh-ink: #f4efdf;
+  --hh-mark: #f4efdf;
+  --hh-livvy: var(--jade); /* "Livvy" */
+  --hh-of: var(--champagne); /* "of" */
+  --hh-accent: var(--champagne); /* rules, underlines, hotspot lines */
+  --hh-accent-line: var(--olive); /* the flowing curves */
 
   --content: 1120px;
   --pad: 40px;
@@ -48,6 +47,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* The closed cart drawer sits just off the right edge; don't let it widen the page. */
@@ -351,6 +355,13 @@ textarea.input {
 .header-right {
   display: flex;
   justify-content: flex-end;
+}
+/* Nav, menu and bag labels: Josefin Sans caps, a touch larger and wider-set
+   than the site labels so they read at a glance. */
+.header .t-label {
+  font-family: var(--font-deco), var(--font-sans), system-ui, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
 }
 .header-menu-btn {
   display: none;
@@ -774,45 +785,6 @@ textarea.input {
   vector-effect: non-scaling-stroke;
 }
 
-.hh-tagline,
-.hh-intro,
-.hh-cats {
-  position: absolute;
-  z-index: 2;
-}
-.hh-tagline {
-  top: calc(var(--header-h) + 12vh);
-  right: var(--pad);
-  margin: 0;
-  padding-top: 34px;
-  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-.hh-tagline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 64px;
-  border-top: 2px solid var(--hh-accent);
-}
-
-.hh-intro {
-  left: var(--pad);
-  bottom: 56px;
-}
-.hh-lede {
-  margin: 0 0 28px;
-  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
-  font-style: italic;
-  font-size: clamp(36px, 4.4vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
 /* Understated text link with an accent underline; replaces the pill button. */
 .hh-link {
   display: inline-flex;
@@ -832,31 +804,174 @@ textarea.input {
   gap: 24px;
 }
 
-.hh-cats {
-  right: var(--pad);
-  bottom: 56px;
+/* ---------- Particle scene and its hotspots ---------- */
+.ps-canvas {
+  position: absolute;
+  inset: 0;
+}
+/* Positioned by ParticleScene on the jewelry each frame; the box is a 44px hit area
+   centred on the piece. */
+.ps-spot {
+  --spot-line: 88px;
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  color: var(--hh-ink);
+  transition: opacity 400ms var(--ease);
+}
+.ps-spot-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 1px solid var(--hh-accent);
+  border-radius: 50%;
+  transition: transform 300ms var(--ease), background-color 300ms var(--ease);
+}
+.ps-spot-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--hh-accent);
+}
+/* A slow ring that ripples out, so the hotspot is found without shouting. */
+.ps-spot-dot::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--hh-accent);
+  border-radius: 50%;
+  animation: ps-ping 2.8s var(--ease) infinite;
+}
+@keyframes ps-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.ps-spot-line {
+  position: absolute;
+  top: 50%;
+  width: var(--spot-line);
+  border-top: 1px solid var(--hh-accent);
+  transform: scaleX(0);
+  transition: transform 450ms var(--ease);
+}
+.ps-spot-label {
+  position: absolute;
+  top: 50%;
   display: flex;
-  gap: 22px;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  /* A forest plate so the label reads over the particles as well as the background. */
+  padding: 7px 12px 8px;
+  background: var(--hh-bg);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease), transform 450ms var(--ease);
 }
-.hh-cats a {
-  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  transition: color 200ms var(--ease);
+.ps-spot-num {
+  font-family: var(--font-deco), var(--font-sans), system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--hh-accent);
 }
-.hh-cats a:hover {
-  color: var(--hh-hover);
+.ps-spot-name {
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1;
 }
-/* Narrower laptops: a single row would run into the bust's shoulder. */
-@media (max-width: 1360px) {
-  .hh-cats {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 14px;
+.ps-spot-arrow {
+  font-size: 13px;
+  color: var(--hh-accent);
+  transition: transform 300ms var(--ease);
+}
+.ps-spot--right .ps-spot-line {
+  left: 50%;
+  margin-left: 12px;
+  transform-origin: left;
+}
+.ps-spot--right .ps-spot-label {
+  left: calc(50% + var(--spot-line) + 22px);
+}
+.ps-spot--left .ps-spot-line {
+  right: 50%;
+  margin-right: 12px;
+  transform-origin: right;
+}
+.ps-spot--left .ps-spot-label {
+  right: calc(50% + var(--spot-line) + 22px);
+  flex-direction: row-reverse;
+}
+.ps-spot--left .ps-spot-arrow {
+  transform: scaleX(-1);
+}
+.ps-spot:hover .ps-spot-line,
+.ps-spot:focus-visible .ps-spot-line {
+  transform: none;
+}
+.ps-spot:hover .ps-spot-label,
+.ps-spot:focus-visible .ps-spot-label {
+  opacity: 1;
+}
+.ps-spot:hover .ps-spot-dot,
+.ps-spot:focus-visible .ps-spot-dot {
+  transform: scale(1.15);
+}
+.ps-spot:focus-visible {
+  outline: none;
+}
+.ps-spot:focus-visible .ps-spot-dot {
+  box-shadow: 0 0 0 3px var(--hh-bg), 0 0 0 4px var(--hh-accent);
+}
+/* Touch screens have no hover: keep the annotation open while the bust is shown. */
+@media (hover: none) {
+  .ps-spot {
+    --spot-line: 36px;
+  }
+  .ps-spot .ps-spot-line {
+    transform: none;
+  }
+  .ps-spot .ps-spot-label {
+    opacity: 1;
+  }
+  .ps-spot-name {
+    font-size: 18px;
   }
 }
+/* Phones: no room to the sides, so each annotation drops straight down under its jewel. */
+@media (max-width: 640px) {
+  .ps-spot .ps-spot-line {
+    left: 50%;
+    right: auto;
+    top: calc(50% + 10px);
+    width: 0;
+    height: 16px;
+    margin: 0;
+    border-top: 0;
+    border-left: 1px solid var(--hh-accent);
+    transform: none;
+  }
+  .ps-spot .ps-spot-label {
+    left: 50%;
+    right: auto;
+    top: calc(50% + 30px);
+    flex-direction: row;
+    padding: 4px 8px 5px;
+    transform: translateX(-50%);
+  }
+  .ps-spot .ps-spot-arrow {
+    transform: none;
+  }
+}
+
 .hh-arrow {
   flex: none;
   transition: transform 300ms var(--ease);
@@ -878,38 +993,6 @@ textarea.input {
   line-height: 1.5;
 }
 
-.hh-ear {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  min-height: 100svh;
-  max-height: 1100px;
-  overflow: hidden;
-  color: var(--hh-ink);
-  background:
-    radial-gradient(ellipse 50% 60% at 32% 50%, var(--hh-bg-light), transparent 70%),
-    var(--hh-bg);
-  border-top: 1px solid rgb(255 255 255 / 0.4);
-}
-.hh-ear-head {
-  position: relative;
-  height: 100%;
-  min-height: 620px;
-}
-.hh-ear-head canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hh-ear-text {
-  position: relative;
-  z-index: 2;
-  max-width: 340px;
-  padding: 0 var(--pad);
-}
 .footer-credits {
   grid-column: 1 / -1;
   margin: 16px 0 0;
@@ -944,45 +1027,12 @@ textarea.input {
   .hh-curves {
     display: none;
   }
-  .hh-tagline {
-    top: calc(var(--header-h) + 52vw);
-    left: var(--pad);
-    right: auto;
-    font-size: 10px;
-    padding-top: 0;
-  }
-  .hh-tagline::before {
-    display: none;
-  }
-  .hh-intro {
-    left: var(--pad);
-    right: var(--pad);
-    bottom: 32px;
-  }
-  .hh-lede {
-    margin-bottom: 18px;
-    font-size: 34px;
-  }
   .hh-heading {
     font-size: 32px;
   }
   .hh-body {
     max-width: 300px;
     margin: 12px 0 20px;
-  }
-  .hh-ear {
-    grid-template-columns: 1fr;
-    align-items: start;
-    max-height: none;
-    padding-bottom: 48px;
-  }
-  .hh-ear-head {
-    min-height: 0;
-    height: 62svh;
-  }
-  /* Categories live on the Pieces page; the hero stays to wordmark, hand and one button. */
-  .hh-cats {
-    display: none;
   }
 }
 
@@ -1401,5 +1451,110 @@ textarea.input {
   }
   .shop-grid > :nth-child(2n) {
     margin-top: 0;
+  }
+}
+
+/* ---------- Collection: four category shapes in a row, under the hero ---------- */
+.coll {
+  --coll-ink: #092c21;
+  --coll-muted: #56645a; /* 5.6:1 on ivory */
+  --coll-frame: #ebe3cc; /* the photos' white multiplies down to this */
+  display: block;
+  color: var(--coll-ink);
+  /* Forest green dissolves into warm ivory under the hero. */
+  background: linear-gradient(to bottom, var(--bone) 0, #5d6f5c 26px, #d9d6c1 66px, var(--ivory) 100px);
+  padding: 140px var(--pad) 96px;
+}
+.coll-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(20px, 3.5vw, 56px);
+  align-items: start;
+}
+/* A loose row, not a table: alternate shapes sit lower. */
+.coll-item:nth-child(even) {
+  margin-top: 48px;
+}
+.coll-link {
+  display: block;
+}
+.coll-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--coll-frame);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.coll-img img {
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transform: scale(calc(var(--zoom, 1) * 1.08));
+  transition: transform 1200ms var(--ease);
+}
+.coll-item.is-in .coll-img img {
+  transform: scale(var(--zoom, 1));
+}
+.coll-link:hover .coll-img img {
+  transform: scale(calc(var(--zoom, 1) * 1.06));
+}
+.coll-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.coll-num {
+  font-family: var(--font-deco), var(--font-sans), system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--coll-muted);
+}
+.coll-name {
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1;
+}
+.coll-arrow {
+  font-size: 13px;
+  color: var(--coll-muted);
+  transition: transform 300ms var(--ease), color 300ms var(--ease);
+}
+.coll-link:hover .coll-arrow,
+.coll-link:focus-visible .coll-arrow {
+  transform: translateX(5px);
+  color: var(--coll-ink);
+}
+.coll-link:focus-visible {
+  outline: 1px solid var(--coll-ink);
+  outline-offset: 6px;
+}
+
+/* Phones: two by two. */
+@media (max-width: 640px) {
+  .coll {
+    padding: 112px var(--pad) 64px;
+  }
+  .coll-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 36px;
+  }
+  .coll-item:nth-child(even) {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coll-img img {
+    transform: scale(var(--zoom, 1));
   }
 }

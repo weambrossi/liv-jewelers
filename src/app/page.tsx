@@ -3,10 +3,10 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { PieceImage } from "@/components/PieceImage";
 import { Placeholder } from "@/components/Placeholder";
 import { Reveal } from "@/components/Reveal";
+import { Collection } from "@/components/Collection";
 import { ShopGrid } from "@/components/ShopGrid";
-import { HologramHandLazy, HologramHeadLazy } from "@/components/hologram/Lazy";
+import { HologramHandLazy } from "@/components/hologram/Lazy";
 import {
-  CATEGORIES,
   formatPrice,
   getProduct,
   pieceNumber,
@@ -19,15 +19,6 @@ const TRUST = [
   { title: "Free shipping", body: "On every order, insured." },
   { title: "30-day returns", body: "Unworn pieces, in original packaging." },
 ];
-
-function Arrow({ long = false }: { long?: boolean }) {
-  const w = long ? 44 : 20;
-  return (
-    <svg className="hh-arrow" width={w} height="10" viewBox={`0 0 ${w} 10`} aria-hidden="true">
-      <path d={`M0 5h${w - 1}M${w - 6} 1l5 4-5 4`} fill="none" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
-}
 
 export default function Home() {
   const spotlight = getProduct(SPOTLIGHT_SLUG)!;
@@ -47,25 +38,9 @@ export default function Home() {
           <path d="M880 640c110-30 210-75 330-82" />
         </svg>
         <HologramHandLazy className="hh-hand" />
-
-        {/* Placeholder founding year until the brand story is written. */}
-        <p className="hh-tagline">Fine jewelry / Est. 2026</p>
-
-        <div className="hh-intro">
-          <p className="hh-lede">The 2026 Edit.</p>
-          <Link href="/pieces" className="hh-link">
-            Discover <Arrow />
-          </Link>
-        </div>
-
-        <nav className="hh-cats" aria-label="Shop by category">
-          {CATEGORIES.map((c) => (
-            <Link key={c.id} href={`/pieces?c=${c.id}`}>
-              {c.label}
-            </Link>
-          ))}
-        </nav>
       </section>
+
+      <Collection />
 
       {/* Products: every piece, straight after the hero */}
       <section className="section">
@@ -74,26 +49,6 @@ export default function Home() {
             <h2 className="t-title">The pieces</h2>
           </div>
           <ShopGrid />
-        </div>
-      </section>
-
-      {/* Earrings: hologram head with a swinging earring */}
-      <section className="hh-ear">
-        <HologramHeadLazy className="hh-ear-head" />
-        <div className="hh-ear-text">
-          <p className="t-label" style={{ margin: "0 0 20px" }}>
-            Earrings
-          </p>
-          <h2 className="hh-heading">
-            Made
-            <br />
-            to move
-          </h2>
-          {/* Placeholder copy until the brand story is written. */}
-          <p className="hh-body">Drops, studs and pavé that catch the light with every turn of the head.</p>
-          <Link href="/pieces?c=earrings" className="hh-link">
-            Shop earrings <Arrow long />
-          </Link>
         </div>
       </section>
 
