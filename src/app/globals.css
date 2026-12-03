@@ -1455,29 +1455,31 @@ textarea.input {
 }
 
 /* ---------- Collection: four category shapes in a row, under the hero ---------- */
+/* A lighter green band: still the forest palette, but clearly its own strip
+   between the hero and the product grid. The shapes are pale sage, so the
+   still lifes (shot on white) multiply into them. */
 .coll {
-  --coll-ink: #092c21;
-  --coll-muted: #56645a; /* 5.6:1 on ivory */
-  --coll-frame: #ebe3cc; /* the photos' white multiplies down to this */
+  --coll-band: #174535;
+  --coll-frame: #e3e7d3;
   display: block;
-  color: var(--coll-ink);
-  /* Forest green dissolves into warm ivory under the hero. */
-  background: linear-gradient(to bottom, var(--bone) 0, #5d6f5c 26px, #d9d6c1 66px, var(--ivory) 100px);
-  padding: 140px var(--pad) 96px;
+  color: var(--ink);
+  background: var(--coll-band);
+  border-top: 1px solid rgba(212, 174, 114, 0.35);
+  border-bottom: 1px solid rgba(212, 174, 114, 0.35);
+  padding: 72px var(--pad) 64px;
 }
 .coll-list {
   list-style: none;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
-  max-width: 1280px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(20px, 3.5vw, 56px);
+  column-gap: clamp(24px, 5vw, 96px);
   align-items: start;
 }
 /* A loose row, not a table: alternate shapes sit lower. */
 .coll-item:nth-child(even) {
-  margin-top: 48px;
+  margin-top: 40px;
 }
 .coll-link {
   display: block;
@@ -1511,37 +1513,30 @@ textarea.input {
   gap: 10px;
   margin-top: 18px;
 }
-.coll-num {
-  font-family: var(--font-deco), var(--font-sans), system-ui, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--coll-muted);
-}
 .coll-name {
   font-family: var(--font-editorial), var(--font-display), Georgia, serif;
   font-style: italic;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: clamp(20px, 1.8vw, 28px);
   line-height: 1;
 }
 .coll-arrow {
   font-size: 13px;
-  color: var(--coll-muted);
-  transition: transform 300ms var(--ease), color 300ms var(--ease);
+  color: var(--champagne);
+  transition: transform 300ms var(--ease);
 }
 .coll-link:hover .coll-arrow,
 .coll-link:focus-visible .coll-arrow {
   transform: translateX(5px);
-  color: var(--coll-ink);
 }
 .coll-link:focus-visible {
-  outline: 1px solid var(--coll-ink);
+  outline: 1px solid var(--champagne);
   outline-offset: 6px;
 }
 
 /* Phones: two by two. */
 @media (max-width: 640px) {
   .coll {
-    padding: 112px var(--pad) 64px;
+    padding: 48px var(--pad) 44px;
   }
   .coll-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

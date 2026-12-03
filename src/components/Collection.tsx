@@ -5,7 +5,7 @@ import { shapeMask, type ShapeName } from "@/lib/shapes";
 import { Reveal } from "./Reveal";
 
 // Quick way into the four categories, straight under the hero: one photographed
-// piece each, cropped to an organic shape. The numbers match the hotspots on the bust.
+// piece each, cropped to an organic shape, on a lighter green band.
 // zoom: the stills are shot small in a white field; bring each piece closer.
 const ROOMS: { id: string; label: string; slug: string; shape: ShapeName; zoom: number }[] = [
   { id: "rings", label: "Rings", slug: "halo-ring", shape: "pebble", zoom: 1.6 },
@@ -31,9 +31,6 @@ export function Collection() {
                   {piece?.image && <Image src={piece.image} alt="" fill sizes="(max-width: 640px) 45vw, 22vw" />}
                 </span>
                 <span className="coll-meta">
-                  <span className="coll-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className="coll-name">{room.label}</span>
                   <span className="coll-arrow" aria-hidden="true">
                     →

@@ -135,7 +135,6 @@ export type Hotspot = {
   anchor: string;
   href: string;
   label: string;
-  number: string;
   /** Which way the annotation line runs from the dot, and how far (px). */
   side: "left" | "right";
   reach?: number;
@@ -371,7 +370,6 @@ export function ParticleScene({
           <span className="ps-spot-dot" aria-hidden="true" />
           <span className="ps-spot-line" aria-hidden="true" />
           <span className="ps-spot-label">
-            <span className="ps-spot-num" aria-hidden="true">{spot.number}</span>
             <span className="ps-spot-name">{spot.label}</span>
             <span className="ps-spot-arrow" aria-hidden="true">→</span>
           </span>
