@@ -5,6 +5,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import type { Catalog, Entry } from "../tryon";
 
 const ROOT = process.cwd();
@@ -49,11 +50,13 @@ export async function getEntry(id: string): Promise<Entry | undefined> {
   return (await readCatalog()).entries.find((e) => e.id === id);
 }
 
-export async function saveImage(entryId: string, name: string, buffer: Buffer, ext: string) {
+// Saved as WebP: models answer with large PNGs and JPEGs, and these files are committed.
+export async function saveImage(entryId: string, name: string, buffer: Buffer) {
   const dir = path.join(PUBLIC, GENERATED, entryId);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, `${name}.${ext}`), buffer);
-  return `${GENERATED}/${entryId}/${name}.${ext}`;
+  const webp = await sharp(buffer).rotate().webp({ quality: 86 }).toBuffer();
+  await writeFile(path.join(dir, `${name}.webp`), webp);
+  return `${GENERATED}/${entryId}/${name}.webp`;
 }
 
 export async function removeImage(publicPath: string) {

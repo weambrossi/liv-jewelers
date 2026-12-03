@@ -27,7 +27,7 @@
       "shots": [
         {
           "id": "629f97a0",
-          "file": "/images/generated/8ff16aea/629f97a0.jpg",
+          "file": "/images/generated/8ff16aea/629f97a0.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -39,7 +39,7 @@
         },
         {
           "id": "b21319fe",
-          "file": "/images/generated/8ff16aea/b21319fe.jpg",
+          "file": "/images/generated/8ff16aea/b21319fe.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -82,7 +82,7 @@
       "shots": [
         {
           "id": "d1dca3fd",
-          "file": "/images/generated/ed23bf80/d1dca3fd.jpg",
+          "file": "/images/generated/ed23bf80/d1dca3fd.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -94,7 +94,7 @@
         },
         {
           "id": "0ccb3452",
-          "file": "/images/generated/ed23bf80/0ccb3452.jpg",
+          "file": "/images/generated/ed23bf80/0ccb3452.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -138,7 +138,7 @@
       "shots": [
         {
           "id": "2b2ff338",
-          "file": "/images/generated/a119507e/2b2ff338.jpg",
+          "file": "/images/generated/a119507e/2b2ff338.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -150,7 +150,7 @@
         },
         {
           "id": "08779520",
-          "file": "/images/generated/a119507e/08779520.jpg",
+          "file": "/images/generated/a119507e/08779520.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -192,7 +192,7 @@
       "shots": [
         {
           "id": "240daff7",
-          "file": "/images/generated/1438b035/240daff7.jpg",
+          "file": "/images/generated/1438b035/240daff7.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -204,7 +204,7 @@
         },
         {
           "id": "e7b25fb0",
-          "file": "/images/generated/1438b035/e7b25fb0.jpg",
+          "file": "/images/generated/1438b035/e7b25fb0.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -247,7 +247,7 @@
       "shots": [
         {
           "id": "b9049719",
-          "file": "/images/generated/d8e3f770/b9049719.jpg",
+          "file": "/images/generated/d8e3f770/b9049719.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -259,7 +259,7 @@
         },
         {
           "id": "989325cc",
-          "file": "/images/generated/d8e3f770/989325cc.jpg",
+          "file": "/images/generated/d8e3f770/989325cc.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -301,7 +301,7 @@
       "shots": [
         {
           "id": "c623037c",
-          "file": "/images/generated/f4240f6f/c623037c.jpg",
+          "file": "/images/generated/f4240f6f/c623037c.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -313,7 +313,7 @@
         },
         {
           "id": "d95c05b8",
-          "file": "/images/generated/f4240f6f/d95c05b8.jpg",
+          "file": "/images/generated/f4240f6f/d95c05b8.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -357,7 +357,7 @@
       "shots": [
         {
           "id": "6b6b36e3",
-          "file": "/images/generated/033426e4/6b6b36e3.jpg",
+          "file": "/images/generated/033426e4/6b6b36e3.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "wrist",
           "scene": "ivory",
@@ -369,7 +369,7 @@
         },
         {
           "id": "53e4f7f0",
-          "file": "/images/generated/033426e4/53e4f7f0.jpg",
+          "file": "/images/generated/033426e4/53e4f7f0.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "wrist",
           "scene": "ivory",
@@ -412,7 +412,7 @@
       "shots": [
         {
           "id": "2fa7a645",
-          "file": "/images/generated/88f93160/2fa7a645.jpg",
+          "file": "/images/generated/88f93160/2fa7a645.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "wrist",
           "scene": "ivory",
@@ -424,7 +424,7 @@
         },
         {
           "id": "4382883d",
-          "file": "/images/generated/88f93160/4382883d.jpg",
+          "file": "/images/generated/88f93160/4382883d.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "wrist",
           "scene": "ivory",
@@ -467,7 +467,7 @@
       "shots": [
         {
           "id": "3c33c0f6",
-          "file": "/images/generated/df1202a6/3c33c0f6.jpg",
+          "file": "/images/generated/df1202a6/3c33c0f6.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -479,7 +479,7 @@
         },
         {
           "id": "05ac9854",
-          "file": "/images/generated/df1202a6/05ac9854.jpg",
+          "file": "/images/generated/df1202a6/05ac9854.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -521,7 +521,7 @@
       "shots": [
         {
           "id": "a89649ea",
-          "file": "/images/generated/14f1aedd/a89649ea.jpg",
+          "file": "/images/generated/14f1aedd/a89649ea.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -533,7 +533,7 @@
         },
         {
           "id": "287cc24c",
-          "file": "/images/generated/14f1aedd/287cc24c.jpg",
+          "file": "/images/generated/14f1aedd/287cc24c.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -575,7 +575,7 @@
       "shots": [
         {
           "id": "1e3e04cf",
-          "file": "/images/generated/49a96f45/1e3e04cf.jpg",
+          "file": "/images/generated/49a96f45/1e3e04cf.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -587,7 +587,7 @@
         },
         {
           "id": "a0e90968",
-          "file": "/images/generated/49a96f45/a0e90968.jpg",
+          "file": "/images/generated/49a96f45/a0e90968.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -630,7 +630,7 @@
       "shots": [
         {
           "id": "6a808e0d",
-          "file": "/images/generated/7012189f/6a808e0d.jpg",
+          "file": "/images/generated/7012189f/6a808e0d.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -642,7 +642,7 @@
         },
         {
           "id": "a4856bc6",
-          "file": "/images/generated/7012189f/a4856bc6.jpg",
+          "file": "/images/generated/7012189f/a4856bc6.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -685,7 +685,7 @@
       "shots": [
         {
           "id": "62ec7916",
-          "file": "/images/generated/bd9051a7/62ec7916.jpg",
+          "file": "/images/generated/bd9051a7/62ec7916.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -697,7 +697,7 @@
         },
         {
           "id": "891a8c0b",
-          "file": "/images/generated/bd9051a7/891a8c0b.jpg",
+          "file": "/images/generated/bd9051a7/891a8c0b.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -740,7 +740,7 @@
       "shots": [
         {
           "id": "2c46dc10",
-          "file": "/images/generated/f0bdcf5e/2c46dc10.jpg",
+          "file": "/images/generated/f0bdcf5e/2c46dc10.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -752,7 +752,7 @@
         },
         {
           "id": "69fe102b",
-          "file": "/images/generated/f0bdcf5e/69fe102b.jpg",
+          "file": "/images/generated/f0bdcf5e/69fe102b.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -796,7 +796,7 @@
       "shots": [
         {
           "id": "de71a59a",
-          "file": "/images/generated/f291bd7a/de71a59a.jpg",
+          "file": "/images/generated/f291bd7a/de71a59a.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -808,7 +808,7 @@
         },
         {
           "id": "385a3518",
-          "file": "/images/generated/f291bd7a/385a3518.jpg",
+          "file": "/images/generated/f291bd7a/385a3518.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -820,7 +820,7 @@
         },
         {
           "id": "8115dbb2",
-          "file": "/images/generated/f291bd7a/8115dbb2.jpg",
+          "file": "/images/generated/f291bd7a/8115dbb2.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -832,7 +832,7 @@
         },
         {
           "id": "edc41a5a",
-          "file": "/images/generated/f291bd7a/edc41a5a.png",
+          "file": "/images/generated/f291bd7a/edc41a5a.webp",
           "model": "google/gemini-3-pro-image",
           "placement": "ear",
           "scene": "ivory",
@@ -875,7 +875,7 @@
       "shots": [
         {
           "id": "01b72c27",
-          "file": "/images/generated/1b52bd33/01b72c27.jpg",
+          "file": "/images/generated/1b52bd33/01b72c27.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -887,7 +887,7 @@
         },
         {
           "id": "a22c064e",
-          "file": "/images/generated/1b52bd33/a22c064e.jpg",
+          "file": "/images/generated/1b52bd33/a22c064e.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -930,7 +930,7 @@
       "shots": [
         {
           "id": "48f444c2",
-          "file": "/images/generated/a6283fda/48f444c2.jpg",
+          "file": "/images/generated/a6283fda/48f444c2.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -942,7 +942,7 @@
         },
         {
           "id": "67be0107",
-          "file": "/images/generated/a6283fda/67be0107.jpg",
+          "file": "/images/generated/a6283fda/67be0107.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "neck",
           "scene": "ivory",
@@ -985,7 +985,7 @@
       "shots": [
         {
           "id": "57ee78f6",
-          "file": "/images/generated/494f27bf/57ee78f6.jpg",
+          "file": "/images/generated/494f27bf/57ee78f6.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -997,7 +997,7 @@
         },
         {
           "id": "9fefea24",
-          "file": "/images/generated/494f27bf/9fefea24.jpg",
+          "file": "/images/generated/494f27bf/9fefea24.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "ear",
           "scene": "ivory",
@@ -1017,7 +1017,7 @@
       "mode": "existing",
       "targetSlug": "halo-ring",
       "status": "published",
-      "source": "/images/generated/747e626d/source.jpg",
+      "source": "/images/generated/747e626d/source.webp",
       "product": {
         "slug": "halo-ring",
         "name": "Princess Cut Ring",
@@ -1039,7 +1039,7 @@
       "shots": [
         {
           "id": "b2101e54",
-          "file": "/images/generated/747e626d/b2101e54.jpg",
+          "file": "/images/generated/747e626d/b2101e54.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",
@@ -1051,7 +1051,7 @@
         },
         {
           "id": "ed8bd5d6",
-          "file": "/images/generated/747e626d/ed8bd5d6.jpg",
+          "file": "/images/generated/747e626d/ed8bd5d6.webp",
           "model": "google/gemini-nano-banana-2.1",
           "placement": "hand",
           "scene": "ivory",

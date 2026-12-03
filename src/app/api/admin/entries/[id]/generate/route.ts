@@ -42,7 +42,7 @@ export async function POST(request: Request, { params }: Params) {
     jobs.map(async (model) => {
       const { image, cost } = await generateImage({ model, prompt, reference });
       const shotId = newId();
-      const file = await saveImage(id, shotId, image.buffer, image.ext);
+      const file = await saveImage(id, shotId, image.buffer);
       const shot: Shot = {
         id: shotId,
         file,

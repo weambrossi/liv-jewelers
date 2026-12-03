@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   if (mode === "existing" && !target) return Response.json({ error: "Pick the catalog piece." }, { status: 400 });
 
   const id = newId();
-  const source = await saveImage(id, "source", Buffer.from(await file.arrayBuffer()), ext);
+  const source = await saveImage(id, "source", Buffer.from(await file.arrayBuffer()));
   const now = new Date().toISOString();
   const product = target
     ? {
