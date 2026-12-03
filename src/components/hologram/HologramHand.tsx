@@ -1,8 +1,8 @@
 "use client";
 
 import { ParticleScene } from "./ParticleScene";
-import { handScene } from "./scenes";
+import { heroScene } from "./scenes";
 
 export default function HologramHand({ className }: { className?: string }) {
-  return <ParticleScene setup={handScene} className={className} />;
+  return <ParticleScene setup={heroScene} className={className} />;
 }

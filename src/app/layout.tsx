@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
@@ -18,6 +18,7 @@ const serif = Cormorant_Garamond({
 const display = Bodoni_Moda({
   subsets: ["latin"],
   weight: "variable",
+  style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-display",
   display: "swap",
@@ -27,6 +28,14 @@ const sans = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// Functional text on the homepage campaign hero.
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -41,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable} ${inter.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>

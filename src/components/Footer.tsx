@@ -24,7 +24,7 @@ export function Footer() {
           © {new Date().getFullYear()} House of Livvy
         </p>
         <p className="t-ui muted footer-credits">
-          Hologram images adapted from{" "}
+          Hand hologram adapted from{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Hand,_fingers_-_back.jpg" className="link-quiet">
             a photo by Genusfotografen (Tomas Gunnarsson)
           </a>
@@ -32,11 +32,7 @@ export function Footer() {
           <a href="https://creativecommons.org/licenses/by-sa/4.0" className="link-quiet">
             CC BY-SA 4.0
           </a>
-          , and the{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Portrait_Head_of_Julia_Titi,_left_profile_-_Getty_Museum_(58.AA.1).jpg" className="link-quiet">
-            Portrait Head of Julia Titi
-          </a>
-          , J. Paul Getty Museum Open Content.
+          . {/* Profile photo credit goes here once its source is confirmed. */}
         </p>
       </div>
     </footer>

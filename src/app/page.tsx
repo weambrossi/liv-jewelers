@@ -2,12 +2,11 @@ import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { PieceImage } from "@/components/PieceImage";
 import { Placeholder } from "@/components/Placeholder";
-import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
+import { ShopGrid } from "@/components/ShopGrid";
 import { HologramHandLazy, HologramHeadLazy } from "@/components/hologram/Lazy";
 import {
   CATEGORIES,
-  HOME_SELECTION,
   formatPrice,
   getProduct,
   pieceNumber,
@@ -21,55 +20,70 @@ const TRUST = [
   { title: "30-day returns", body: "Unworn pieces, in original packaging." },
 ];
 
-function Arrow() {
+function Arrow({ long = false }: { long?: boolean }) {
+  const w = long ? 44 : 20;
   return (
-    <svg className="hh-arrow" width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
-      <path d="M0 5h24M19 1l5 4-5 4" fill="none" stroke="currentColor" strokeWidth="1" />
+    <svg className="hh-arrow" width={w} height="10" viewBox={`0 0 ${w} 10`} aria-hidden="true">
+      <path d={`M0 5h${w - 1}M${w - 6} 1l5 4-5 4`} fill="none" stroke="currentColor" strokeWidth="1" />
     </svg>
   );
 }
 
 export default function Home() {
   const spotlight = getProduct(SPOTLIGHT_SLUG)!;
-  const selection = HOME_SELECTION.map((s) => getProduct(s)!);
 
   return (
     <>
-      {/* Hero: wordmark, hologram hand, collection intro and categories */}
+      {/* Hero: an editorial campaign spread around the particle bust */}
       <section className="hh">
+        {/* Wordmark sits behind the bust so the particles are never covered. */}
+        <h1 className="hh-mark" aria-label="House of Livvy">
+          <span className="hh-house" aria-hidden="true">House</span>
+          <span className="hh-of" aria-hidden="true">of</span>
+          <span className="hh-livvy" aria-hidden="true">Livvy</span>
+        </h1>
+        <svg className="hh-curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M440 228C300 210 150 260 168 360c12 70 90 120 170 150" />
+          <path d="M760 650c180-40 300-150 470-170 90-10 160 0 210 16" />
+        </svg>
         <HologramHandLazy className="hh-hand" />
-        <div className="hh-frame">
-          <h1 className="hh-mark">House of Livvy</h1>
 
-          <p className="hh-tagline">
-            Fine jewelry,
+        <p className="hh-tagline">
+          Fine jewelry
+          <br />
+          <span>made to be worn.</span>
+        </p>
+
+        <div className="hh-intro">
+          <p className="hh-eyebrow">The 2026 Edit</p>
+          {/* Placeholder copy until the brand story is written. */}
+          <p className="hh-lede">
+            Twelve pieces
             <br />
-            made to be worn
+            in gold and stone.
           </p>
+          <Link href="/pieces" className="hh-link">
+            Explore the collection <Arrow long />
+          </Link>
+        </div>
 
-          <div className="hh-intro">
-            <h2 className="hh-heading">
-              Collection
-              <br />
-              2026
-            </h2>
-            {/* Placeholder copy until the brand story is written. */}
-            <p className="hh-body">
-              Twelve pieces in gold and stone, each numbered and made to be worn every day.
-            </p>
-            <Link href="/pieces" className="hh-btn">
-              Discover <Arrow />
+        <nav className="hh-cats" aria-label="Shop by category">
+          {CATEGORIES.map((c) => (
+            <Link key={c.id} href={`/pieces?c=${c.id}`}>
+              <span>{c.label}</span>
+              <Arrow />
             </Link>
-          </div>
+          ))}
+        </nav>
+      </section>
 
-          <nav className="hh-cats" aria-label="Shop by category">
-            {CATEGORIES.map((c) => (
-              <Link key={c.id} href={`/pieces?c=${c.id}`}>
-                <span>{c.label}</span>
-                <Arrow />
-              </Link>
-            ))}
-          </nav>
+      {/* Products: every piece, straight after the hero */}
+      <section className="section">
+        <div className="shop-wrap">
+          <div className="section-head">
+            <h2 className="t-title">The pieces</h2>
+          </div>
+          <ShopGrid />
         </div>
       </section>
 
@@ -87,8 +101,8 @@ export default function Home() {
           </h2>
           {/* Placeholder copy until the brand story is written. */}
           <p className="hh-body">Drops, studs and pavé that catch the light with every turn of the head.</p>
-          <Link href="/pieces?c=earrings" className="hh-btn">
-            Shop earrings <Arrow />
+          <Link href="/pieces?c=earrings" className="hh-link">
+            Shop earrings <Arrow long />
           </Link>
         </div>
       </section>
@@ -118,25 +132,6 @@ export default function Home() {
               View piece
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Selection */}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <h2 className="t-title">The pieces</h2>
-            <Link href="/pieces" className="t-label link">
-              All twelve
-            </Link>
-          </div>
-          <div className="grid-4">
-            {selection.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 80}>
-                <ProductCard product={p} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

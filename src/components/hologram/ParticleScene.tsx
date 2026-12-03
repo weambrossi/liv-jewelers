@@ -1,7 +1,8 @@
 "use client";
 
 // Renders a hologram point cloud: dots that gather into the subject, breathe,
-// glint, and tilt toward the pointer. Each scene supplies its own cloud.
+// glint, tilt toward the pointer, and can change from one subject into another.
+// Each scene supplies its own cloud.
 
 import { useEffect, useRef } from "react";
 import {
@@ -16,20 +17,24 @@ import {
 } from "three";
 
 const vertexShader = /* glsl */ `
+  // Every dot has a state A and a state B (position, kind, shade, visibility);
+  // uMorph moves between them. A scene that holds still has A == B.
+  attribute vec3 aPosB;
   attribute float aKind;
-  attribute float aSeed;
+  attribute float aKindB;
   attribute float aShade;
-  attribute float aSwing;
+  attribute float aShadeB;
+  attribute vec2 aVis;
+  attribute float aSeed;
 
   uniform float uTime;
   uniform float uIntro;
+  uniform float uMorph;
   uniform float uSize;
   uniform float uPixelRatio;
   uniform float uScan;
-  uniform vec2 uFade;
-  uniform vec3 uPivot;
-  uniform float uSwing;
-  uniform float uTwist;
+  uniform vec2 uFadeA;
+  uniform vec2 uFadeB;
   uniform vec3 uSkin;
   uniform vec3 uGold;
   uniform vec3 uGoldLight;
@@ -40,25 +45,44 @@ const vertexShader = /* glsl */ `
 
   float hash(float n) { return fract(sin(n) * 43758.5453123); }
 
-  void main() {
-    vec3 p = position;
-    float isSkin = step(aKind, 0.5);
-    float isGold = step(0.5, aKind) * step(aKind, 1.5);
-    float isStone = step(1.5, aKind) * step(aKind, 2.5);
-    float isDust = step(2.5, aKind);
+  // Colour, opacity and size of a dot of the given kind.
+  void look(float kind, float shade, float vis, float y, vec2 fadeRange,
+            out vec3 color, out float alpha, out float size) {
+    float isSkin = step(kind, 0.5);
+    float isGold = step(0.5, kind) * step(kind, 1.5);
+    float isStone = step(1.5, kind) * step(kind, 2.5);
+    float isDust = step(2.5, kind);
 
-    // Swinging jewelry turns about its pivot: a pendulum in the picture plane
-    // plus a slow twist about the vertical.
-    if (aSwing > 0.5) {
-      vec3 q = p - uPivot;
-      float cs = cos(uSwing), sn = sin(uSwing);
-      q = vec3(cs * q.x - sn * q.y, sn * q.x + cs * q.y, q.z);
-      float ct = cos(uTwist), st = sin(uTwist);
-      q = vec3(ct * q.x + st * q.z, q.y, -st * q.x + ct * q.z);
-      p = uPivot + q;
-    }
+    // Metal and stones catch the light in short glints.
+    float glint = pow(0.5 + 0.5 * sin(uTime * (1.2 + aSeed * 2.5) + aSeed * 90.0), 18.0);
+    float sparkle = glint * (isGold * 0.5 + isStone * 1.3);
+
+    // The subject dissolves toward the bottom.
+    float fade = mix(smoothstep(fadeRange.x, fadeRange.y, y), 1.0, isDust);
+
+    vec3 gold = mix(uGold, uGoldLight, hash(aSeed * 7.1));
+    color = uSkin * (isSkin + isDust) + gold * isGold + uStone * isStone + sparkle * 0.6;
+    alpha = (isSkin * (0.15 + 0.85 * shade)
+           + isGold * (0.3 + 0.7 * shade)
+           + isStone * (0.15 + 0.75 * shade)
+           + isDust * (0.2 + 0.35 * hash(aSeed * 3.3))) * fade * vis;
+    size = (isSkin * (0.75 + 0.5 * shade) + isGold + isStone * 1.05 + isDust * (0.7 + aSeed))
+         * (1.0 + sparkle * 1.2);
+  }
+
+  void main() {
+    // Dots leave one subject and arrive at the other at slightly different times.
+    float m = clamp(uMorph * 1.5 - aSeed * 0.5, 0.0, 1.0);
+    m = m * m * (3.0 - 2.0 * m);
+
+    vec3 p = mix(position, aPosB, m);
+    // Halfway through, the dots loosen into a drifting cloud.
+    vec3 drift = vec3(hash(aSeed * 31.1) - 0.5, hash(aSeed * 12.7) - 0.5, hash(aSeed * 77.3) - 0.5);
+    p += drift * sin(3.14159 * m) * 1.1;
+    float baseY = p.y;
 
     // Dust rises slowly and wraps around.
+    float isDust = step(2.5, aKind);
     p.y = mix(p.y, mod(p.y + uTime * (0.04 + aSeed * 0.06) + 2.4, 4.8) - 2.4, isDust);
 
     // Each dot drifts a hair in and out.
@@ -74,29 +98,17 @@ const vertexShader = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
 
-    // Metal and stones catch the light in short glints; swinging pieces glint more.
-    float glint = pow(0.5 + 0.5 * sin(uTime * (1.2 + aSeed * 2.5) + aSeed * 90.0 + uTwist * 6.0 * aSwing), 18.0);
-    float sparkle = glint * (isGold * 0.8 + isStone * 1.6);
+    vec3 colorA, colorB;
+    float alphaA, alphaB, sizeA, sizeB;
+    look(aKind, aShade, aVis.x, position.y, uFadeA, colorA, alphaA, sizeA);
+    look(aKindB, aShadeB, aVis.y, aPosB.y, uFadeB, colorB, alphaB, sizeB);
 
     // A soft band of light passes up the subject.
-    float scan = exp(-pow((position.y - uScan) * 5.0, 2.0)) * (1.0 - isDust);
+    float scan = exp(-pow((baseY - uScan) * 5.0, 2.0)) * (1.0 - isDust);
 
-    // The subject dissolves toward the bottom.
-    float fade = mix(smoothstep(uFade.x, uFade.y, position.y), 1.0, isDust + isGold * aSwing + isStone * aSwing);
-
-    vec3 gold = mix(uGold, uGoldLight, hash(aSeed * 7.1));
-    vColor = uSkin * (isSkin + isDust) + gold * isGold + uStone * isStone;
-    vColor += sparkle * 0.6 + scan * 0.25;
-
-    float base = isSkin * (0.15 + 0.85 * aShade)
-               + isGold * (0.3 + 0.7 * aShade)
-               + isStone * (0.15 + 0.75 * aShade)
-               + isDust * (0.2 + 0.35 * hash(aSeed * 3.3));
-    vAlpha = clamp(base * fade + scan * 0.3, 0.0, 1.0) * t;
-
-    float size = isSkin * (0.75 + 0.5 * aShade) + isGold * 1.0 + isStone * 1.05 + isDust * (0.7 + aSeed);
-    size *= 1.0 + sparkle * 1.2;
-    gl_PointSize = uSize * size * uPixelRatio / -mv.z;
+    vColor = mix(colorA, colorB, m) + scan * 0.25;
+    vAlpha = clamp(mix(alphaA, alphaB, m) + scan * 0.3 * mix(aVis.x, aVis.y, m), 0.0, 1.0) * t;
+    gl_PointSize = uSize * mix(sizeA, sizeB, m) * uPixelRatio / -mv.z;
   }
 `;
 
@@ -117,13 +129,17 @@ export type SceneSetup = {
   build: (density: number) => Promise<BufferGeometry>;
   /** Camera distance and the world y it looks at. */
   camera: { z: number; y: number };
+  /** Camera on tall, narrow screens (phones), where text sits over the lower half. */
+  narrow?: { z: number; y: number };
   /** World y range over which the subject fades out at the bottom. */
   fade: [number, number];
+  /** The same for the second subject, when the scene morphs. */
+  fadeB?: [number, number];
   /** Resting rotation (x, y) and how far the pointer can turn it. */
   rest: [number, number];
   reach: [number, number];
-  /** Pivot for swinging jewelry, if any. */
-  pivot?: [number, number, number];
+  /** Seconds each subject holds, and the length of the change between them. */
+  morph?: { hold: number; duration: number };
 };
 
 export function ParticleScene({ setup, className }: { setup: SceneSetup; className?: string }) {
@@ -163,13 +179,13 @@ export function ParticleScene({ setup, className }: { setup: SceneSetup; classNa
         uSize: { value: small ? 19 : 16 },
         uPixelRatio: { value: pixelRatio },
         uScan: { value: -10 },
-        uFade: { value: setup.fade },
-        uPivot: { value: new Vector3(...(setup.pivot ?? [0, 0, 0])) },
-        uSwing: { value: 0 },
-        uTwist: { value: 0 },
+        uMorph: { value: 0 },
+        uFadeA: { value: setup.fade },
+        uFadeB: { value: setup.fadeB ?? setup.fade },
         uSkin: { value: new Color("#fffdf8") },
-        uGold: { value: new Color("#b48a3c") },
-        uGoldLight: { value: new Color("#ecd39a") },
+        // White gold: pale and only faintly warm, so it reads as metal against the skin dots.
+        uGold: { value: new Color("#bdb6a6") },
+        uGoldLight: { value: new Color("#f1ede4") },
         uStone: { value: new Color("#ffffff") },
       },
     });
@@ -183,8 +199,10 @@ export function ParticleScene({ setup, className }: { setup: SceneSetup; classNa
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       // Pull back on tall, narrow screens so the subject stays in frame.
-      const z = setup.camera.z;
-      camera.position.z = camera.aspect < 0.6 ? z * (0.6 / camera.aspect) ** 0.6 : z;
+      const narrow = camera.aspect < 0.6;
+      const { z, y } = narrow && setup.narrow ? setup.narrow : setup.camera;
+      camera.position.set(0, y, narrow ? z * (0.6 / camera.aspect) ** 0.6 : z);
+      camera.lookAt(new Vector3(0, y, 0));
       camera.updateProjectionMatrix();
       if (reduceMotion) renderer.render(scene, camera);
     };
@@ -210,9 +228,13 @@ export function ParticleScene({ setup, className }: { setup: SceneSetup; classNa
       u.uTime.value = t;
       u.uIntro.value = Math.min(1, t / 2.6);
       u.uScan.value = t < 2.6 ? -10 : -2.6 + ((t - 2.6) % 7) * 0.9;
-      // Earring: a slow pendulum that never quite repeats, and a gentle twist.
-      u.uSwing.value = Math.sin(t * 1.7) * 0.14 + Math.sin(t * 0.63) * 0.06;
-      u.uTwist.value = Math.sin(t * 0.8) * 0.9;
+      if (setup.morph) {
+        // Hold the first subject, change, hold the second, change back.
+        const { hold, duration } = setup.morph;
+        const c = Math.max(0, t - 2.6) % (2 * (hold + duration));
+        u.uMorph.value =
+          c < hold ? 0 : c < hold + duration ? (c - hold) / duration : c < 2 * hold + duration ? 1 : 1 - (c - 2 * hold - duration) / duration;
+      }
 
       const [rx, ry] = setup.rest;
       const [kx, ky] = setup.reach;
