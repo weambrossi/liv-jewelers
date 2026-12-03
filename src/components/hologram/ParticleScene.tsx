@@ -55,18 +55,19 @@ const vertexShader = /* glsl */ `
 
     // Metal and stones catch the light in short glints.
     float glint = pow(0.5 + 0.5 * sin(uTime * (1.2 + aSeed * 2.5) + aSeed * 90.0), 18.0);
-    float sparkle = glint * (isGold * 0.5 + isStone * 1.3);
+    float sparkle = glint * (isGold * 0.9 + isStone * 1.3);
 
     // The subject dissolves toward the bottom.
     float fade = mix(smoothstep(fadeRange.x, fadeRange.y, y), 1.0, isDust);
 
-    vec3 gold = mix(uGold, uGoldLight, hash(aSeed * 7.1));
+    // Shade lights the raised side of each link, so the metal reads as round, not flat.
+    vec3 gold = mix(uGold, uGoldLight, clamp(hash(aSeed * 7.1) * 0.5 + shade * 0.6, 0.0, 1.0));
     color = uSkin * (isSkin + isDust) + gold * isGold + uStone * isStone + sparkle * 0.6;
     alpha = (isSkin * (0.15 + 0.85 * shade)
-           + isGold * (0.3 + 0.7 * shade)
+           + isGold * (0.55 + 0.45 * shade)
            + isStone * (0.15 + 0.75 * shade)
            + isDust * (0.2 + 0.35 * hash(aSeed * 3.3))) * fade * vis;
-    size = (isSkin * (0.75 + 0.5 * shade) + isGold + isStone * 1.05 + isDust * (0.7 + aSeed))
+    size = (isSkin * (0.75 + 0.5 * shade) + isGold * 1.25 + isStone * 1.05 + isDust * (0.7 + aSeed))
          * (1.0 + sparkle * 1.2);
   }
 
@@ -106,8 +107,9 @@ const vertexShader = /* glsl */ `
     // A soft band of light passes up the subject.
     float scan = exp(-pow((baseY - uScan) * 5.0, 2.0)) * (1.0 - isDust);
 
-    vColor = mix(colorA, colorB, m) + scan * 0.25;
-    vAlpha = clamp(mix(alphaA, alphaB, m) + scan * 0.3 * mix(aVis.x, aVis.y, m), 0.0, 1.0) * t;
+    // Kept faint: against the ivory skin a strong band reads as a white stripe.
+    vColor = mix(colorA, colorB, m) + scan * 0.08;
+    vAlpha = clamp(mix(alphaA, alphaB, m) + scan * 0.12 * mix(aVis.x, aVis.y, m), 0.0, 1.0) * t;
     gl_PointSize = uSize * mix(sizeA, sizeB, m) * uPixelRatio / -mv.z;
   }
 `;
@@ -182,10 +184,11 @@ export function ParticleScene({ setup, className }: { setup: SceneSetup; classNa
         uMorph: { value: 0 },
         uFadeA: { value: setup.fade },
         uFadeB: { value: setup.fadeB ?? setup.fade },
-        uSkin: { value: new Color("#fffdf8") },
-        // White gold: pale and only faintly warm, so it reads as metal against the skin dots.
-        uGold: { value: new Color("#bdb6a6") },
-        uGoldLight: { value: new Color("#f1ede4") },
+        // Pale ivory with a hint of sage, for the deep green background.
+        uSkin: { value: new Color("#f2f0e1") },
+        // Light yellow gold: bright enough to glow against the green.
+        uGold: { value: new Color("#d6b273") },
+        uGoldLight: { value: new Color("#fff0c8") },
         uStone: { value: new Color("#ffffff") },
       },
     });

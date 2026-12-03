@@ -1,18 +1,22 @@
-/* Tokens from docs/visual-identity.md */
+/* Deep green theme. Token names come from docs/visual-identity.md, where the
+   site was bone on ink: --bone is still "the page background" and --ink
+   "the main text", now deep green and ivory. */
 :root {
-  --bone: #f4f1ec;
-  --ink: #1a1918;
-  --muted: #6b665f;
-  --line: #ddd6cb;
-  --green: #0f2a24;
-  --well: #ebe6de; /* image placeholder fill, a step darker than bone */
+  --bone: #062a1d; /* page background */
+  --ink: #f3eee2; /* main text */
+  --muted: #a8b6a4; /* secondary text, 7:1 on the background */
+  --line: #24473a; /* hairlines */
+  --green: #c9a66b; /* accent: primary buttons and focus ring, now gold */
+  --well: #0c3426; /* image placeholder fill, a step lighter than the background */
 
   /* Homepage hero */
-  --hh-bg: #c6beb2;
-  --hh-bg-light: #d2cbc1;
-  --hh-ink: #2a2622;
-  --hh-mark: #fffdf8;
-  --hh-gold: #a9844f;
+  --hh-bg: #062a1d;
+  --hh-bg-light: #0d3a29;
+  --hh-ink: #f3eee2;
+  --hh-mark: #f6f1e4;
+  --hh-sage: #dde3cc; /* "Livvy" */
+  --hh-gold: #c9a66b; /* gold text */
+  --hh-gold-line: #c49d5e; /* hairlines and curves */
 
   --content: 1120px;
   --pad: 40px;
@@ -263,7 +267,7 @@ textarea.input {
   color: var(--muted);
 }
 .ph-alt {
-  background: #e3ddd3;
+  background: #123d2d;
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -700,16 +704,13 @@ textarea.input {
   width: 100%;
   height: 100%;
 }
-/* Wordmark: three pieces placed off-grid behind the bust. */
+/* Wordmark: HOUSE tight against the left of the head, Livvy clear of it on the right. */
 .hh-mark {
   position: absolute;
   inset: 0;
   z-index: 0;
   margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-variation-settings: "opsz" 96;
   font-weight: 400;
-  font-style: italic;
   line-height: 0.8;
   color: var(--hh-mark);
   pointer-events: none;
@@ -719,29 +720,35 @@ textarea.input {
   position: absolute;
   white-space: nowrap;
 }
+/* Tall, condensed Didone: Bodoni Moda at display size, narrowed. */
 .hh-house {
-  left: 5vw;
-  top: calc(var(--header-h) + 14.5vw);
-  font-size: clamp(88px, 11vw, 200px);
-  letter-spacing: -0.01em;
+  left: 3vw;
+  top: calc(var(--header-h) + 6vh);
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 96;
+  font-weight: 640;
+  font-size: clamp(120px, 19vw, 340px);
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  transform: rotate(-33deg);
-  transform-origin: 0 100%;
+  transform: scaleX(0.56);
+  transform-origin: 0 0;
 }
 .hh-of {
-  left: 23vw;
-  top: 54%;
-  font-size: clamp(44px, 5.6vw, 96px);
-  transform: rotate(-8deg);
+  left: 14vw;
+  top: calc(var(--header-h) + 6vh + 14.4vw);
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(56px, 7.5vw, 130px);
+  color: var(--hh-gold);
 }
 .hh-livvy {
-  right: 1.5vw;
-  top: 44%;
-  font-size: clamp(110px, 15.5vw, 280px);
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  transform: translateY(-50%) rotate(-13deg);
-  transform-origin: 100% 50%;
+  left: 59.5vw;
+  top: 41%;
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(110px, 16.6vw, 300px);
+  letter-spacing: -0.02em;
+  color: var(--hh-sage);
 }
 .hh-curves {
   position: absolute;
@@ -750,10 +757,9 @@ textarea.input {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--hh-gold);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.7;
+  stroke: var(--hh-gold-line);
+  stroke-width: 1.2;
+  opacity: 0.85;
   pointer-events: none;
 }
 .hh-curves path {
@@ -767,93 +773,85 @@ textarea.input {
   z-index: 2;
 }
 .hh-tagline {
-  top: calc(var(--header-h) + 5vh);
-  right: 5.5vw;
+  top: calc(var(--header-h) + 12vh);
+  right: var(--pad);
   margin: 0;
-  padding-top: 26px;
-  font-family: var(--font-display), Georgia, serif;
-  font-variation-settings: "opsz" 28;
-  font-style: italic;
-  font-size: clamp(22px, 2.5vw, 36px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  padding-top: 34px;
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }
 .hh-tagline::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 48px;
-  border-top: 1px solid var(--hh-gold);
-}
-.hh-tagline span {
-  display: inline-block;
-  padding-left: 0.7em;
+  width: 64px;
+  border-top: 2px solid var(--hh-gold);
 }
 
 .hh-intro {
   left: var(--pad);
-  bottom: 48px;
-}
-.hh-eyebrow {
-  margin: 0 0 18px;
-  font-family: var(--font-display), Georgia, serif;
-  font-variation-settings: "opsz" 11;
-  font-size: 15px;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--hh-gold);
+  bottom: 56px;
 }
 .hh-lede {
-  margin: 0 0 40px;
-  font-family: var(--font-display), Georgia, serif;
-  font-variation-settings: "opsz" 28;
+  margin: 0 0 28px;
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
   font-style: italic;
-  font-size: clamp(24px, 2.1vw, 30px);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-/* Understated text link with an elongated arrow; replaces the pill button. */
+/* Understated text link with a gold underline; replaces the pill button. */
 .hh-link {
   display: inline-flex;
   align-items: center;
-  gap: 24px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid currentColor;
+  gap: 16px;
+  padding: 0 56px 14px 0;
+  border-bottom: 2px solid var(--hh-gold);
+  white-space: nowrap;
   font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   transition: gap 300ms var(--ease);
 }
 .hh-link:hover {
-  gap: 34px;
+  gap: 24px;
 }
 
 .hh-cats {
   right: var(--pad);
-  bottom: 40px;
-  width: 210px;
+  bottom: 56px;
+  display: flex;
+  gap: 22px;
 }
 .hh-cats a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 42px;
   font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.24em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  transition: color 200ms var(--ease);
+}
+.hh-cats a:hover {
+  color: var(--hh-gold);
+}
+/* Narrower laptops: a single row would run into the bust's shoulder. */
+@media (max-width: 1360px) {
+  .hh-cats {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
 }
 .hh-arrow {
   flex: none;
   transition: transform 300ms var(--ease);
-}
-.hh-cats a:hover .hh-arrow {
-  transform: translateX(6px);
 }
 
 /* Earrings section headline and copy. */
@@ -922,46 +920,40 @@ textarea.input {
   .hh-house {
     left: var(--pad);
     top: calc(var(--header-h) + 8px);
-    font-size: 21vw;
-    transform: none;
+    font-size: 34vw;
   }
   .hh-of {
-    left: calc(var(--pad) + 4vw);
-    top: calc(var(--header-h) + 21vw);
-    font-size: 12vw;
-    transform: none;
+    left: calc(var(--pad) + 26vw);
+    top: calc(var(--header-h) + 24vw);
+    font-size: 14vw;
   }
   .hh-livvy {
+    left: auto;
     right: var(--pad);
-    top: calc(var(--header-h) + 30vw);
-    font-size: 22vw;
-    transform: none;
+    top: calc(var(--header-h) + 26vw);
+    font-size: 25vw;
   }
   .hh-curves {
     display: none;
   }
   .hh-tagline {
-    top: calc(var(--header-h) + 56vw);
+    top: calc(var(--header-h) + 52vw);
     left: var(--pad);
     right: auto;
-    font-size: 18px;
-    padding-top: 16px;
+    font-size: 10px;
+    padding-top: 0;
   }
   .hh-tagline::before {
-    width: 32px;
+    display: none;
   }
   .hh-intro {
     left: var(--pad);
     right: var(--pad);
     bottom: 32px;
   }
-  .hh-eyebrow {
-    margin-bottom: 10px;
-    font-size: 12px;
-  }
   .hh-lede {
-    margin-bottom: 24px;
-    font-size: 22px;
+    margin-bottom: 18px;
+    font-size: 34px;
   }
   .hh-heading {
     font-size: 32px;

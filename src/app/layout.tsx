@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Hanken_Grotesk, Inter, Playfair_Display } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
@@ -31,6 +31,15 @@ const sans = Hanken_Grotesk({
   display: "swap",
 });
 
+// Homepage campaign wordmark and italics: a free stand-in for PP Editorial New.
+const editorial = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
 // Functional text on the homepage campaign hero.
 const inter = Inter({
   subsets: ["latin"],
@@ -45,12 +54,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ec",
+  themeColor: "#062a1d",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${serif.variable} ${display.variable} ${sans.variable} ${inter.variable} ${editorial.variable}`}>
       <body>
         <noscript>
           <style>{`.reveal{opacity:1;transform:none}`}</style>

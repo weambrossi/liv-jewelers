@@ -36,42 +36,32 @@ export default function Home() {
     <>
       {/* Hero: an editorial campaign spread around the particle bust */}
       <section className="hh">
-        {/* Wordmark sits behind the bust so the particles are never covered. */}
+        {/* Wordmark sits beside the bust, behind the canvas, so the particles are never covered. */}
         <h1 className="hh-mark" aria-label="House of Livvy">
           <span className="hh-house" aria-hidden="true">House</span>
           <span className="hh-of" aria-hidden="true">of</span>
           <span className="hh-livvy" aria-hidden="true">Livvy</span>
         </h1>
         <svg className="hh-curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M440 228C300 210 150 260 168 360c12 70 90 120 170 150" />
-          <path d="M760 650c180-40 300-150 470-170 90-10 160 0 210 16" />
+          <path d="M585 318C420 322 290 380 282 470c-6 80 110 140 245 160" />
+          <path d="M880 640c110-30 210-75 330-82" />
         </svg>
         <HologramHandLazy className="hh-hand" />
 
-        <p className="hh-tagline">
-          Fine jewelry
-          <br />
-          <span>made to be worn.</span>
-        </p>
+        {/* Placeholder founding year until the brand story is written. */}
+        <p className="hh-tagline">Fine jewelry / Est. 2026</p>
 
         <div className="hh-intro">
-          <p className="hh-eyebrow">The 2026 Edit</p>
-          {/* Placeholder copy until the brand story is written. */}
-          <p className="hh-lede">
-            Twelve pieces
-            <br />
-            in gold and stone.
-          </p>
+          <p className="hh-lede">The 2026 Edit.</p>
           <Link href="/pieces" className="hh-link">
-            Explore the collection <Arrow long />
+            Discover <Arrow />
           </Link>
         </div>
 
         <nav className="hh-cats" aria-label="Shop by category">
           {CATEGORIES.map((c) => (
             <Link key={c.id} href={`/pieces?c=${c.id}`}>
-              <span>{c.label}</span>
-              <Arrow />
+              {c.label}
             </Link>
           ))}
         </nav>

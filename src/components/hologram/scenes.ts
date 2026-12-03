@@ -69,11 +69,12 @@ const BUST_LOBES: [number, number][] = [
   [0.679, 0.372],
 ];
 
-/** The bust, wearing a figaro chain with an oval drop and a stud in each ear. */
+/** The bust, wearing two figaro chains, one with an oval drop, and a stud in each ear. */
 async function bustCloud(density: number) {
   const map = await loadPhotoMap("/hologram/bust.png");
   const b = new CloudBuilder();
-  addPhoto(b, map, Math.round(72000 * density), { relief: BUST_RELIEF, contrast: 1.5, outline: 1.1 });
+  // Moderate contrast: the features still read, without dark gaps around the eyes.
+  addPhoto(b, map, Math.round(80000 * density), { relief: BUST_RELIEF, contrast: 1.25, outline: 1.1 });
 
   // Height of the bust's surface at a point in the photo, so jewelry sits on it.
   const surface = (u: number, v: number) => {
@@ -95,18 +96,20 @@ async function bustCloud(density: number) {
   // It starts just inside the outline, so it reads as going round the back.
   const top = 0.728;
   const sag = drop[1] - 0.035 - top;
-  const chain = (t: number) => {
+  const strand = (spread: number, depth: number) => (t: number) => {
     const x = (t - 0.5) * 2; // -1 … 1
-    const u = 0.5 + x * 0.142;
-    const v = top + sag * (1 - x * x) ** 0.85;
+    const u = 0.5 + x * spread;
+    const v = top + depth * (1 - x * x) ** 0.85;
     return on(u, v, 0.05);
   };
-  // Clear a thin line of skin under the chain so the white metal stands out.
-  const line = Array.from({ length: 160 }, (_, i) => chain(i / 159));
+  // A short inner strand and the longer one carrying the drop, layered.
+  const chains = [strand(0.132, sag * 0.62), strand(0.142, sag)];
+  // Clear a thin line of skin under each chain so the gold stands out.
+  const line = chains.flatMap((c) => Array.from({ length: 160 }, (_, i) => c(i / 159)));
   b.removeWhere((x, y, z) => z < 0.9 && line.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < 0.045 ** 2));
-  addFigaroChain(b, chain, { link: 0.065, width: 0.026, density: Math.max(density, 0.7) * 2.2 });
+  for (const c of chains) addFigaroChain(b, c, { link: 0.058, width: 0.024, density: Math.max(density, 0.7) * 2.4 });
 
-  for (const [u, v] of BUST_LOBES) addCushionStud(b, on(u, v, 0.08), 0.075, Math.max(density, 0.6));
+  for (const [u, v] of BUST_LOBES) addCushionStud(b, on(u, v, 0.1), 0.1, Math.max(density, 0.75));
   return b;
 }
 
@@ -120,16 +123,16 @@ function dust(count: number, spread?: number) {
 export const heroScene: SceneSetup = {
   camera: { z: 8.2, y: 0.15 },
   // On phones, smaller and higher, so the necklace clears the text below.
-  narrow: { z: 10.9, y: -0.45 },
+  narrow: { z: 14.2, y: 0.5 },
   fade: [-2.4, -1.2],
-  fadeB: [-1.85, -1.35],
+  fadeB: [-1.75, -1.15],
   rest: [0.02, -0.12],
   reach: [0.06, 0.22],
   morph: { hold: 5, duration: 2.4 },
   async build(density) {
     const [hand, bust] = await Promise.all([handCloud(density), bustCloud(density)]);
-    // Small enough that the necklace sits well above the fold.
-    bust.transform(0.75, 0, -0.01);
+    // Fills the hero like a campaign portrait; the necklace still clears the fold.
+    bust.transform(0.8, 0, 0.12);
     return morphGeometry(hand, bust, dust(Math.round(1400 * density)));
   },
 };
