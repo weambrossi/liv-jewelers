@@ -32,8 +32,10 @@ async function handCloud(density: number) {
   // Ring finger: slim gold band where the photo's ring sits.
   addBand(b, at(0.333, 0.381), 0.28, 0.18, 0.09, 0.07, Math.round(3000 * density));
   // Middle finger: band with an oval stone set on top.
-  addBand(b, at(0.486, 0.36), 0.22, 0.17, 0.09, 0.06, Math.round(2600 * density));
-  addOvalStone(b, at(0.488, 0.352, 0.44), [0.085, 0.11], 0.22, Math.max(density, 0.7));
+  // Centred on the finger's base (between the white gap lines in hand.png) and
+  // tilted to match it; the finger leans right toward its tip.
+  addBand(b, at(0.444, 0.366), 0.32, 0.17, 0.09, 0.06, Math.round(2600 * density));
+  addOvalStone(b, at(0.446, 0.358, 0.44), [0.085, 0.11], 0.32, Math.max(density, 0.7));
   // Wrist: a fine bracelet of small beads.
   const [cx, cy] = map.toWorld(0.29, 0.775);
   for (let i = 0; i < 34; i++) {
