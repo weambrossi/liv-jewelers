@@ -46,29 +46,36 @@ const vertexShader = /* glsl */ `
 
   float hash(float n) { return fract(sin(n) * 43758.5453123); }
 
-  // Colour, opacity and size of a dot of the given kind.
-  void look(float kind, float shade, float vis, float y, vec2 fadeRange,
+  // Colour, opacity and size of a dot of the given kind. fall is how far a
+  // spill dot is through its drop (0–1).
+  void look(float kind, float shade, float vis, float y, vec2 fadeRange, float fall,
             out vec3 color, out float alpha, out float size) {
     float isSkin = step(kind, 0.5);
     float isGold = step(0.5, kind) * step(kind, 1.5);
     float isStone = step(1.5, kind) * step(kind, 2.5);
-    float isDust = step(2.5, kind);
+    float isDust = step(2.5, kind) * step(kind, 3.5);
+    float isSpill = step(3.5, kind);
 
     // Metal and stones catch the light in short glints.
     float glint = pow(0.5 + 0.5 * sin(uTime * (1.2 + aSeed * 2.5) + aSeed * 90.0), 18.0);
     float sparkle = glint * (isGold * 0.9 + isStone * 1.3);
 
-    // The subject dissolves toward the bottom.
-    float fade = mix(smoothstep(fadeRange.x, fadeRange.y, y), 1.0, isDust);
+    // The subject dissolves toward the bottom. Each dot has its own cut-off, so the
+    // edge is ragged rather than a straight line.
+    float j = (hash(aSeed * 5.7) - 0.5) * 0.55;
+    float fade = mix(smoothstep(fadeRange.x + j, fadeRange.y + j, y), 1.0, isDust + isSpill);
 
     // Shade lights the raised side of each link, so the metal reads as round, not flat.
     vec3 gold = mix(uGold, uGoldLight, clamp(hash(aSeed * 7.1) * 0.5 + shade * 0.6, 0.0, 1.0));
-    color = uSkin * (isSkin + isDust) + gold * isGold + uStone * isStone + sparkle * 0.6;
+    color = uSkin * (isSkin + isDust + isSpill) + gold * isGold + uStone * isStone + sparkle * 0.6;
     alpha = (isSkin * (0.15 + 0.85 * shade)
            + isGold * (0.55 + 0.45 * shade)
            + isStone * (0.15 + 0.75 * shade)
-           + isDust * (0.2 + 0.35 * hash(aSeed * 3.3))) * fade * vis;
-    size = (isSkin * (0.75 + 0.5 * shade) + isGold * 1.25 + isStone * 1.05 + isDust * (0.7 + aSeed))
+           + isDust * (0.2 + 0.35 * hash(aSeed * 3.3))
+           // Spill fades in as it breaks off and out as it falls.
+           + isSpill * (0.15 + 0.5 * shade) * smoothstep(0.0, 0.15, fall) * (1.0 - fall)) * fade * vis;
+    size = (isSkin * (0.75 + 0.5 * shade) + isGold * 1.25 + isStone * 1.05 + isDust * (0.7 + aSeed)
+          + isSpill * (0.55 + 0.4 * shade))
          * (1.0 + sparkle * 1.2);
   }
 
@@ -83,8 +90,14 @@ const vertexShader = /* glsl */ `
     p += drift * sin(3.14159 * m) * 1.1;
     float baseY = p.y;
 
+    // Spill drops slowly and fans out, then starts again at the edge.
+    float spill = mix(step(3.5, aKind), step(3.5, aKindB), m);
+    float fall = fract(uTime * (0.05 + aSeed * 0.07) + aSeed * 13.0);
+    p.y -= fall * 0.6 * spill;
+    p.x += (hash(aSeed * 4.1) - 0.5) * fall * 0.5 * spill;
+
     // Dust rises slowly and wraps around.
-    float isDust = step(2.5, aKind);
+    float isDust = step(2.5, aKind) * step(aKind, 3.5);
     p.y = mix(p.y, mod(p.y + uTime * (0.04 + aSeed * 0.06) + 2.4, 4.8) - 2.4, isDust);
 
     // Each dot drifts a hair in and out.
@@ -102,8 +115,8 @@ const vertexShader = /* glsl */ `
 
     vec3 colorA, colorB;
     float alphaA, alphaB, sizeA, sizeB;
-    look(aKind, aShade, aVis.x, position.y, uFadeA, colorA, alphaA, sizeA);
-    look(aKindB, aShadeB, aVis.y, aPosB.y, uFadeB, colorB, alphaB, sizeB);
+    look(aKind, aShade, aVis.x, position.y, uFadeA, fall, colorA, alphaA, sizeA);
+    look(aKindB, aShadeB, aVis.y, aPosB.y, uFadeB, fall, colorB, alphaB, sizeB);
 
     // A soft band of light passes up the subject.
     float scan = exp(-pow((baseY - uScan) * 5.0, 2.0)) * (1.0 - isDust);

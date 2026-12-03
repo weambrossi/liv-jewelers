@@ -14,6 +14,7 @@
   --jade: #9bd4bd;
   --olive: #a8bb7e;
   --green: var(--champagne); /* accent: primary buttons and focus ring */
+  --band: #174535; /* lighter green strip under the hero (category row) */
 
   /* Homepage hero */
   --hh-bg: #092c21;
@@ -708,9 +709,26 @@ textarea.input {
     radial-gradient(ellipse 60% 70% at 52% 42%, var(--hh-bg-light), transparent 70%),
     var(--hh-bg);
 }
+/* The hero's floor melts into the category band, so there's no hard edge.
+   Behind the hologram (z 0), which already dissolves toward the bottom. */
+.hh::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, transparent, var(--band));
+  pointer-events: none;
+}
 .hh-hand {
   position: absolute;
   z-index: 1;
+  /* The particles thin out over the last stretch instead of stopping at the hero's edge.
+     Short enough to stay clear of the necklace hotspot. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
   left: 50%;
   top: 0;
   bottom: 0;
@@ -783,6 +801,30 @@ textarea.input {
 }
 .hh-curves path {
   vector-effect: non-scaling-stroke;
+}
+/* Product range set along the orbit line. */
+.hh-orbit-text {
+  fill: var(--hh-accent);
+  stroke: none;
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+/* Category line just above HOUSE, so the store reads before the name. */
+.hh-eyebrow {
+  position: absolute;
+  z-index: 0;
+  left: calc(3vw + 4px);
+  top: calc(var(--header-h) + 6vh - 28px);
+  margin: 0;
+  color: var(--hh-accent);
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }
 
 /* Understated text link with an accent underline; replaces the pill button. */
@@ -1010,22 +1052,27 @@ textarea.input {
   }
   .hh-house {
     left: var(--pad);
-    top: calc(var(--header-h) + 8px);
+    top: calc(var(--header-h) + 28px);
     font-size: 34vw;
   }
   .hh-of {
     left: calc(var(--pad) + 26vw);
-    top: calc(var(--header-h) + 24vw);
+    top: calc(var(--header-h) + 20px + 24vw);
     font-size: 14vw;
   }
   .hh-livvy {
     left: auto;
     right: var(--pad);
-    top: calc(var(--header-h) + 26vw);
+    top: calc(var(--header-h) + 20px + 26vw);
     font-size: 25vw;
   }
   .hh-curves {
     display: none;
+  }
+  .hh-eyebrow {
+    left: var(--pad);
+    top: calc(var(--header-h) + 4px);
+    font-size: 10px;
   }
   .hh-heading {
     font-size: 32px;
@@ -1409,8 +1456,9 @@ textarea.input {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-.card-blob .photo {
-  background: #fff;
+.card-blob .photo,
+.card-blob .ph {
+  background: var(--blob, #2f7a56);
 }
 .card-blob .photo img {
   transform: scale(var(--zoom, 1));
@@ -1456,17 +1504,21 @@ textarea.input {
 
 /* ---------- Collection: four category shapes in a row, under the hero ---------- */
 /* A lighter green band: still the forest palette, but clearly its own strip
-   between the hero and the product grid. The shapes are pale sage, so the
-   still lifes (shot on white) multiply into them. */
+   between the hero and the product grid. Each shape takes its own accent
+   (set inline); the pieces are cut-outs, so they sit on it in their true colour. */
 .coll {
-  --coll-band: #174535;
   --coll-frame: #e3e7d3;
+  --coll-fade: 180px;
   display: block;
   color: var(--ink);
-  background: var(--coll-band);
-  border-top: 1px solid rgba(212, 174, 114, 0.35);
-  border-bottom: 1px solid rgba(212, 174, 114, 0.35);
-  padding: 72px var(--pad) 64px;
+  /* Picks up the hero's faded floor, then eases back to the page green below. */
+  background: linear-gradient(
+    to bottom,
+    var(--band) 0,
+    var(--band) calc(100% - var(--coll-fade)),
+    var(--bone) 100%
+  );
+  padding: 56px var(--pad) 140px;
 }
 .coll-list {
   list-style: none;
@@ -1496,7 +1548,6 @@ textarea.input {
 }
 .coll-img img {
   object-fit: cover;
-  mix-blend-mode: multiply;
   transform: scale(calc(var(--zoom, 1) * 1.08));
   transition: transform 1200ms var(--ease);
 }
@@ -1536,7 +1587,8 @@ textarea.input {
 /* Phones: two by two. */
 @media (max-width: 640px) {
   .coll {
-    padding: 48px var(--pad) 44px;
+    --coll-fade: 120px;
+    padding: 36px var(--pad) 96px;
   }
   .coll-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));

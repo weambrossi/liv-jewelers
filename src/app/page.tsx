@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { Collection } from "@/components/Collection";
 import { ShopGrid } from "@/components/ShopGrid";
 import { HologramHandLazy } from "@/components/hologram/Lazy";
+import { HeroCurves } from "@/components/HeroCurves";
 import {
   formatPrice,
   getProduct,
@@ -33,10 +34,8 @@ export default function Home() {
           <span className="hh-of" aria-hidden="true">of</span>
           <span className="hh-livvy" aria-hidden="true">Livvy</span>
         </h1>
-        <svg className="hh-curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M585 318C420 322 290 380 282 470c-6 80 110 140 245 160" />
-          <path d="M880 640c110-30 210-75 330-82" />
-        </svg>
+        <p className="hh-eyebrow">Fine jewelry · Est. 2026</p>
+        <HeroCurves />
         <HologramHandLazy className="hh-hand" />
       </section>
 

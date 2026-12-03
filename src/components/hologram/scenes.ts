@@ -11,6 +11,7 @@ import {
   addCushionStud,
   addOvalStone,
   addDust,
+  addSpill,
   addFigaroChain,
   addPhoto,
   loadPhotoMap,
@@ -23,6 +24,8 @@ async function handCloud(density: number) {
   const map = await loadPhotoMap("/hologram/hand.png");
   const b = new CloudBuilder();
   addPhoto(b, map, Math.round(62000 * density), { relief: 0.45 });
+  // The forearm breaks into falling dots instead of stopping at the photo's edge.
+  addSpill(b, map, Math.round(2600 * density), 0.74, 0.45);
 
   const at = (u: number, v: number, z = 0.3): [number, number, number] => [...map.toWorld(u, v), z];
 
@@ -76,6 +79,8 @@ async function bustCloud(density: number) {
   const b = new CloudBuilder();
   // Moderate contrast: the features still read, without dark gaps around the eyes.
   addPhoto(b, map, Math.round(80000 * density), { relief: BUST_RELIEF, contrast: 1.25, outline: 1.1 });
+  // The shoulders break into falling dots instead of stopping at the photo's edge.
+  addSpill(b, map, Math.round(4200 * density), 0.8, BUST_RELIEF);
 
   // Height of the bust's surface at a point in the photo, so jewelry sits on it.
   const surface = (u: number, v: number) => {
@@ -130,7 +135,7 @@ export const heroScene: SceneSetup = {
   // On phones, smaller and higher, so the necklace clears the text below.
   narrow: { z: 14.2, y: 0.5 },
   fade: [-2.4, -1.2],
-  fadeB: [-1.75, -1.15],
+  fadeB: [-1.8, -1.0],
   rest: [0.02, -0.12],
   reach: [0.06, 0.22],
   morph: { hold: 5, duration: 2.4 },
@@ -144,7 +149,7 @@ export const heroScene: SceneSetup = {
     for (const [id, [x, y, z]] of Object.entries(jewelry)) {
       anchors[id] = { position: [x * scale + dx, y * scale + dy, z * scale], state: "b" };
     }
-    return { geometry: morphGeometry(hand, bust, dust(Math.round(1400 * density))), anchors };
+    return { geometry: morphGeometry(hand, bust, dust(Math.round(2200 * density))), anchors };
   },
 };
 
