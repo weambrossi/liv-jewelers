@@ -11,7 +11,7 @@ const PATHS = {
   egg: "M0.16,0.14 C0.32,-0.02 0.70,0.02 0.86,0.16 C1.00,0.30 0.98,0.56 0.90,0.74 C0.80,0.96 0.56,1.00 0.36,0.96 C0.12,0.90 0.00,0.70 0.02,0.46 C0.03,0.32 0.08,0.22 0.16,0.14 Z",
 } as const;
 
-type ShapeName = keyof typeof PATHS;
+export type ShapeName = keyof typeof PATHS;
 
 // Picked per piece so nothing gets cut off: the tall chain needs a full top
 // (egg), the long bracelet a wide middle (cloud). `zoom` enlarges small studs
@@ -32,6 +32,11 @@ const ORDER = Object.keys(PATHS) as ShapeName[];
 function maskUrl(d: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="${d}"/></svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+/** A shape's CSS mask by name. */
+export function shapeMask(name: ShapeName) {
+  return maskUrl(PATHS[name]);
 }
 
 export function pieceShape(slug: string, number: number) {
