@@ -6,17 +6,25 @@
   --ink: #f3eee2; /* main text */
   --muted: #a8b6a4; /* secondary text, 7:1 on the background */
   --line: #24473a; /* hairlines */
-  --green: #c9a66b; /* accent: primary buttons and focus ring, now gold */
   --well: #0c3426; /* image placeholder fill, a step lighter than the background */
+
+  /* Electric citrus accents. Chartreuse leads; tangerine and mint are for
+     small touches so the green stays the main color. */
+  --citrus: #d4f25e; /* chartreuse */
+  --tangerine: #ff9f43;
+  --mint: #7fe3c4;
+  --green: var(--citrus); /* accent: primary buttons and focus ring */
 
   /* Homepage hero */
   --hh-bg: #062a1d;
   --hh-bg-light: #0d3a29;
   --hh-ink: #f3eee2;
   --hh-mark: #f6f1e4;
-  --hh-sage: #dde3cc; /* "Livvy" */
-  --hh-gold: #c9a66b; /* gold text */
-  --hh-gold-line: #c49d5e; /* hairlines and curves */
+  --hh-livvy: var(--mint); /* "Livvy" */
+  --hh-of: var(--tangerine); /* "of" */
+  --hh-accent: var(--citrus); /* rules, underlines */
+  --hh-hover: var(--tangerine); /* category link hover */
+  --hh-accent-line: var(--citrus); /* hairlines and curves */
 
   --content: 1120px;
   --pad: 40px;
@@ -739,7 +747,7 @@ textarea.input {
   font-family: var(--font-editorial), var(--font-display), Georgia, serif;
   font-style: italic;
   font-size: clamp(56px, 7.5vw, 130px);
-  color: var(--hh-gold);
+  color: var(--hh-of);
 }
 .hh-livvy {
   left: 59.5vw;
@@ -748,7 +756,7 @@ textarea.input {
   font-style: italic;
   font-size: clamp(110px, 16.6vw, 300px);
   letter-spacing: -0.02em;
-  color: var(--hh-sage);
+  color: var(--hh-livvy);
 }
 .hh-curves {
   position: absolute;
@@ -757,7 +765,7 @@ textarea.input {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--hh-gold-line);
+  stroke: var(--hh-accent-line);
   stroke-width: 1.2;
   opacity: 0.85;
   pointer-events: none;
@@ -789,7 +797,7 @@ textarea.input {
   top: 0;
   left: 0;
   width: 64px;
-  border-top: 2px solid var(--hh-gold);
+  border-top: 2px solid var(--hh-accent);
 }
 
 .hh-intro {
@@ -805,13 +813,13 @@ textarea.input {
   letter-spacing: -0.02em;
 }
 
-/* Understated text link with a gold underline; replaces the pill button. */
+/* Understated text link with an accent underline; replaces the pill button. */
 .hh-link {
   display: inline-flex;
   align-items: center;
   gap: 16px;
   padding: 0 56px 14px 0;
-  border-bottom: 2px solid var(--hh-gold);
+  border-bottom: 2px solid var(--hh-accent);
   white-space: nowrap;
   font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
   font-size: 13px;
@@ -839,7 +847,7 @@ textarea.input {
   transition: color 200ms var(--ease);
 }
 .hh-cats a:hover {
-  color: var(--hh-gold);
+  color: var(--hh-hover);
 }
 /* Narrower laptops: a single row would run into the bust's shoulder. */
 @media (max-width: 1360px) {
