@@ -11,7 +11,8 @@
 
 import { BufferGeometry, Float32BufferAttribute } from "three";
 
-export const KIND = { skin: 0, gold: 1, stone: 2, dust: 3 } as const;
+// spill: loose dots that fall away from the subject's dissolving lower edge.
+export const KIND = { skin: 0, gold: 1, stone: 2, dust: 3, spill: 4 } as const;
 
 /** Scene height in world units; the photo is scaled to fill it. */
 export const SCENE_H = 4.6;
@@ -182,6 +183,26 @@ export function addPhoto(
     const [wx, wy] = map.toWorld(x / w, y / h);
     const z = Math.sqrt(depth) * relief + (lum - 0.5) * 0.06;
     b.add([wx, wy, z], KIND.skin, Math.min(1, 0.25 + lum * 0.8 + edge * 0.6));
+    placed++;
+  }
+}
+
+/**
+ * Loose dots that break off the subject's lower part (photo rows `fromV`…1) and
+ * fall in the shader, so the bottom dissolves instead of ending on the photo's edge.
+ */
+export function addSpill(b: CloudBuilder, map: PhotoMap, count: number, fromV: number, relief = 0.5) {
+  const { width: w, height: h, data } = map;
+  let placed = 0;
+  for (let tries = 0; placed < count && tries < count * 30; tries++) {
+    // Weighted toward the bottom, where the subject is already thinning out.
+    const v = fromV + (1 - fromV) * Math.sqrt(Math.random());
+    const u = Math.random();
+    const i = ((Math.min(h - 1, (v * h) | 0) * w + ((u * w) | 0)) * 4);
+    if (data[i + 3] < 80) continue;
+    const [x, y] = map.toWorld(u, v);
+    const z = Math.sqrt(data[i + 1] / 255) * relief + (Math.random() - 0.5) * 0.3;
+    b.add([x, y, z], KIND.spill, Math.random());
     placed++;
   }
 }

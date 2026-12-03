@@ -24,6 +24,7 @@ export type Product = {
   description: string;
   details: string[];
   image?: string; // retouched still life in /public/images/pieces
+  cutout?: string; // same still with the white field removed, for the coloured shapes on the home grid
   options?: OptionSet;
   soldOut?: boolean;
   upcoming?: boolean; // open slot: no photo, not for sale yet
@@ -66,6 +67,7 @@ export const PRODUCTS: Product[] = [
     description: "Classic figaro pattern: three short links, then one long. Worn alone or under a pendant.",
     details: ["[Metal]", "[Width] mm links", "Lobster clasp"],
     image: "/images/pieces/figaro-chain.webp",
+    cutout: "/images/pieces-cut/figaro-chain-cut.webp",
     options: CHAIN_LENGTHS,
   },
   {
@@ -81,6 +83,7 @@ export const PRODUCTS: Product[] = [
     description: "Fine cable chain with seven small charms: cross, star, heart, moon, two pearls and a bezel-set stone.",
     details: ["[Metal]", "Freshwater pearls [confirm]", "Adjustable with extender chain", "Lobster clasp"],
     image: "/images/pieces/charm-bracelet.webp",
+    cutout: "/images/pieces-cut/charm-bracelet-cut.webp",
   },
   {
     number: 3,
@@ -95,6 +98,7 @@ export const PRODUCTS: Product[] = [
     description: "Princess-cut center stone framed by a halo of small rounds, on a pavé band.",
     details: ["[Metal]", "[Stone] center, [size] mm", "Pavé halo and band"],
     image: "/images/pieces/halo-ring.webp",
+    cutout: "/images/pieces-cut/halo-ring-cut.webp",
     options: RING_SIZES,
   },
   {
@@ -110,6 +114,7 @@ export const PRODUCTS: Product[] = [
     description: "Heart-shaped studs set edge to edge with small round stones.",
     details: ["[Metal]", "[Stone]", "[Size] mm", "Push backs"],
     image: "/images/pieces/heart-pave-studs.webp",
+    cutout: "/images/pieces-cut/heart-pave-studs-cut.webp",
   },
   {
     number: 5,
@@ -124,6 +129,7 @@ export const PRODUCTS: Product[] = [
     description: "A full circle of heart-cut stones, each held by three prongs.",
     details: ["[Metal]", "[Stone], heart cut", "Full eternity setting"],
     image: "/images/pieces/heart-eternity-band.webp",
+    cutout: "/images/pieces-cut/heart-eternity-band-cut.webp",
     options: RING_SIZES,
   },
   {
@@ -139,6 +145,7 @@ export const PRODUCTS: Product[] = [
     description: "Single step-cut stones in four-prong basket settings.",
     details: ["[Metal]", "[Stone], emerald cut, [size] mm", "Push backs"],
     image: "/images/pieces/emerald-cut-studs.webp",
+    cutout: "/images/pieces-cut/emerald-cut-studs-cut.webp",
   },
   {
     number: 7,
@@ -153,6 +160,7 @@ export const PRODUCTS: Product[] = [
     description: "Cushion-shaped studs with two rows of baguettes inside a border of round stones.",
     details: ["[Metal]", "[Stone], baguette and round", "[Size] mm", "Screw backs [confirm]"],
     image: "/images/pieces/baguette-cushion-studs.webp",
+    cutout: "/images/pieces-cut/baguette-cushion-studs-cut.webp",
   },
   {
     number: 8,
@@ -167,6 +175,7 @@ export const PRODUCTS: Product[] = [
     description: "One round stone in a four-prong setting. Small enough for every day.",
     details: ["[Metal]", "[Stone], round, [size] mm", "Push backs"],
     image: "/images/pieces/solitaire-studs.webp",
+    cutout: "/images/pieces-cut/solitaire-studs-cut.webp",
   },
   {
     number: 9,

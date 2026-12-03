@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, pieceNumber, type Product } from "@/lib/products";
 import { PieceImage } from "./PieceImage";
@@ -9,6 +10,10 @@ export function priceLabel(product: Product) {
   if (product.soldOut) return "Sold out";
   return formatPrice(product.price);
 }
+
+// Fills for the organic shapes on the home grid: greens a few steps brighter than the
+// page so each shape pops, rotated per piece. Cut-out stills sit on them in true colour.
+const BLOB_GREENS = ["#2f7a56", "#4c8f5e", "#1f6f66", "#5e8a3e", "#3a8571", "#2b6a49"];
 
 // Still life first. The on-body shot fades in on hover once it exists;
 // until then, photographed pieces zoom in slightly instead.
@@ -27,11 +32,22 @@ export function ProductCard({ product, shaped, sizes }: { product: Product; shap
         className={`card-media${shape ? " card-blob" : ""}`}
         style={
           shape
-            ? ({ maskImage: shape.mask, WebkitMaskImage: shape.mask, "--zoom": shape.zoom } as React.CSSProperties)
+            ? ({
+                maskImage: shape.mask,
+                WebkitMaskImage: shape.mask,
+                "--zoom": shape.zoom,
+                "--blob": BLOB_GREENS[(product.number - 1) % BLOB_GREENS.length],
+              } as React.CSSProperties)
             : undefined
         }
       >
-        <PieceImage product={product} label={`${num} · Still life`} sizes={sizes} />
+        {shape && product.cutout ? (
+          <div className="photo">
+            <Image src={product.cutout} alt={product.type} width={1200} height={1500} sizes={sizes} />
+          </div>
+        ) : (
+          <PieceImage product={product} label={`${num} · Still life`} sizes={sizes} />
+        )}
         {!hasPhoto && <Placeholder label={`${num} · On body`} alt />}
       </div>
       <div className="card-meta">

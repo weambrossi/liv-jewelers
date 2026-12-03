@@ -11,18 +11,21 @@ import {
   addCushionStud,
   addOvalStone,
   addDust,
+  addSpill,
   addFigaroChain,
   addPhoto,
   loadPhotoMap,
   morphGeometry,
 } from "./cloud";
-import type { SceneSetup } from "./ParticleScene";
+import type { Anchors, SceneSetup } from "./ParticleScene";
 
 /** The hand, with two rings and a bead bracelet. */
 async function handCloud(density: number) {
   const map = await loadPhotoMap("/hologram/hand.png");
   const b = new CloudBuilder();
   addPhoto(b, map, Math.round(62000 * density), { relief: 0.45 });
+  // The forearm breaks into falling dots instead of stopping at the photo's edge.
+  addSpill(b, map, Math.round(2600 * density), 0.74, 0.45);
 
   const at = (u: number, v: number, z = 0.3): [number, number, number] => [...map.toWorld(u, v), z];
 
@@ -69,12 +72,15 @@ const BUST_LOBES: [number, number][] = [
   [0.679, 0.372],
 ];
 
-/** The bust, wearing two figaro chains, one with an oval drop, and a stud in each ear. */
+/** The bust, wearing two figaro chains, one with an oval drop, and a stud in each ear.
+ *  Also returns where the jewelry sits, for the hero's hotspots. */
 async function bustCloud(density: number) {
   const map = await loadPhotoMap("/hologram/bust.png");
   const b = new CloudBuilder();
   // Moderate contrast: the features still read, without dark gaps around the eyes.
   addPhoto(b, map, Math.round(80000 * density), { relief: BUST_RELIEF, contrast: 1.25, outline: 1.1 });
+  // The shoulders break into falling dots instead of stopping at the photo's edge.
+  addSpill(b, map, Math.round(4200 * density), 0.8, BUST_RELIEF);
 
   // Height of the bust's surface at a point in the photo, so jewelry sits on it.
   const surface = (u: number, v: number) => {
@@ -109,8 +115,12 @@ async function bustCloud(density: number) {
   b.removeWhere((x, y, z) => z < 0.9 && line.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < 0.045 ** 2));
   for (const c of chains) addFigaroChain(b, c, { link: 0.058, width: 0.024, density: Math.max(density, 0.7) * 2.4 });
 
-  for (const [u, v] of BUST_LOBES) addCushionStud(b, on(u, v, 0.1), 0.1, Math.max(density, 0.75));
-  return b;
+  // Small, demure studs. Fewer points too, so the smaller stud is not denser and brighter.
+  for (const [u, v] of BUST_LOBES) addCushionStud(b, on(u, v, 0.1), 0.06, Math.max(density, 0.75) * 0.5);
+
+  // The stud on her left ear (right of the photo) and the oval drop.
+  const jewelry = { earring: on(...BUST_LOBES[1], 0.1), necklace: on(drop[0], drop[1], 0.1) };
+  return { b, jewelry };
 }
 
 function dust(count: number, spread?: number) {
@@ -125,15 +135,21 @@ export const heroScene: SceneSetup = {
   // On phones, smaller and higher, so the necklace clears the text below.
   narrow: { z: 14.2, y: 0.5 },
   fade: [-2.4, -1.2],
-  fadeB: [-1.75, -1.15],
+  fadeB: [-1.8, -1.0],
   rest: [0.02, -0.12],
   reach: [0.06, 0.22],
   morph: { hold: 5, duration: 2.4 },
   async build(density) {
-    const [hand, bust] = await Promise.all([handCloud(density), bustCloud(density)]);
+    const [hand, { b: bust, jewelry }] = await Promise.all([handCloud(density), bustCloud(density)]);
     // Fills the hero like a campaign portrait; the necklace still clears the fold.
-    bust.transform(0.8, 0, 0.12);
-    return morphGeometry(hand, bust, dust(Math.round(1400 * density)));
+    const [scale, dx, dy] = [0.8, 0, 0.12];
+    bust.transform(scale, dx, dy);
+    // Move the jewelry anchors the same way; they belong to the second subject.
+    const anchors: Anchors = {};
+    for (const [id, [x, y, z]] of Object.entries(jewelry)) {
+      anchors[id] = { position: [x * scale + dx, y * scale + dy, z * scale], state: "b" };
+    }
+    return { geometry: morphGeometry(hand, bust, dust(Math.round(2200 * density))), anchors };
   },
 };
 
@@ -146,6 +162,6 @@ export const headScene: SceneSetup = {
   async build(density) {
     // Nudge right so the face, which looks left, has room on narrow screens.
     const head = (await headCloud(density)).transform(1, 0.25, 0);
-    return morphGeometry(head, head, dust(Math.round(1200 * density), 2.8));
+    return { geometry: morphGeometry(head, head, dust(Math.round(1200 * density), 2.8)) };
   },
 };
