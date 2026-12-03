@@ -26,22 +26,17 @@ export default async function ProductPage({ params }: Params) {
   if (!product) notFound();
 
   const num = pieceNumber(product.number);
-  // On-body shots from the admin studio fill the on-body slots; any beyond two follow at the end.
-  const worn = [...(product.worn ?? [])];
+  // Still life first, then the on-body shots made in the admin studio. Each image once.
   const shots: GalleryShot[] = [
-    { label: `${num} · Still life, front`, src: product.image, styled: product.imageStyled },
-    { label: `${num} · On body`, alt: true },
-    { label: `${num} · Still life, side` },
-    { label: `${num} · Detail` },
-    { label: `${num} · On body, scale`, alt: true },
-  ].map((s) => (s.alt && worn.length ? { ...s, src: worn.shift(), styled: true } : s));
-  shots.push(...worn.map((src, i) => ({ label: `${num} · On body ${i + 3}`, src, styled: true })));
+    ...(product.image ? [{ src: product.image, label: "Still life", styled: product.imageStyled }] : []),
+    ...(product.worn ?? []).map((src) => ({ src, label: "On body", styled: true })),
+  ].filter((s, i, all) => all.findIndex((x) => x.src === s.src) === i);
   const related = relatedTo(product);
 
   return (
     <div className="wrap">
       <div className="pdp">
-        <Gallery shots={shots} alt={product.type} />
+        <Gallery shots={shots} alt={product.type} empty={`${num} · Still life`} />
 
         <div className="pdp-info">
           <p className="t-label muted" style={{ margin: "0 0 12px" }}>
