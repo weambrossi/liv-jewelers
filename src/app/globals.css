@@ -992,12 +992,6 @@ textarea.input {
 }
 
 
-.spotlight {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 80px;
-  align-items: center;
-}
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -1035,7 +1029,6 @@ textarea.input {
   justify-content: flex-end;
 }
 @media (max-width: 860px) {
-  .spotlight,
   .atelier-strip {
     grid-template-columns: 1fr;
     gap: 32px;

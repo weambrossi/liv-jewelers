@@ -1,18 +1,11 @@
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { PieceImage } from "@/components/PieceImage";
 import { Placeholder } from "@/components/Placeholder";
 import { Reveal } from "@/components/Reveal";
 import { Collection } from "@/components/Collection";
 import { ShopGrid } from "@/components/ShopGrid";
 import { HologramHandLazy } from "@/components/hologram/Lazy";
 import { HeroCurves } from "@/components/HeroCurves";
-import {
-  formatPrice,
-  getProduct,
-  pieceNumber,
-  SPOTLIGHT_SLUG,
-} from "@/lib/products";
 
 const TRUST = [
   // Placeholder policies until shipping and returns are confirmed.
@@ -22,8 +15,6 @@ const TRUST = [
 ];
 
 export default function Home() {
-  const spotlight = getProduct(SPOTLIGHT_SLUG)!;
-
   return (
     <>
       {/* Hero: an editorial campaign spread around the particle bust */}
@@ -48,34 +39,6 @@ export default function Home() {
             <h2 className="t-title">The pieces</h2>
           </div>
           <ShopGrid />
-        </div>
-      </section>
-
-      {/* Spotlight: one piece */}
-      <section className="section">
-        <div className="wrap spotlight">
-          <Reveal>
-            <Link href={`/pieces/${spotlight.slug}`}>
-              <PieceImage
-                product={spotlight}
-                label={`${pieceNumber(spotlight.number)} · Still life`}
-                sizes="(max-width: 860px) 100vw, 640px"
-              />
-            </Link>
-          </Reveal>
-          <Reveal className="spotlight-info" delay={120}>
-            <p className="t-label muted" style={{ margin: "0 0 12px" }}>
-              {pieceNumber(spotlight.number)}
-            </p>
-            <h2 className="t-display">{spotlight.name}</h2>
-            <p className="t-ui muted" style={{ margin: "16px 0 0" }}>
-              {spotlight.type} · {formatPrice(spotlight.price)}
-            </p>
-            <p style={{ margin: "24px 0 32px", maxWidth: 360 }}>{spotlight.description}</p>
-            <Link href={`/pieces/${spotlight.slug}`} className="t-label link">
-              View piece
-            </Link>
-          </Reveal>
         </div>
       </section>
 
