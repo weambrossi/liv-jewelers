@@ -29,12 +29,13 @@ export function ProductCard({ product, shaped, sizes }: { product: Product; shap
       aria-label={`${num} ${product.name}, ${product.type}`}
     >
       <div
-        className={`card-media${shape ? " card-blob" : ""}`}
+        className={`card-media${shape ? " card-blob" : ""}${shape && hasPhoto && !product.cutout ? " card-framed" : ""}`}
         style={
           shape
             ? ({
                 maskImage: shape.mask,
                 WebkitMaskImage: shape.mask,
+                "--shape": shape.mask,
                 "--zoom": shape.zoom,
                 "--blob": BLOB_GREENS[(product.number - 1) % BLOB_GREENS.length],
               } as React.CSSProperties)

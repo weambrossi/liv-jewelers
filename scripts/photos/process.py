@@ -8,8 +8,7 @@ from collections import deque
 import numpy as np
 from PIL import Image, ImageFilter
 
-IMG, MASKS, OUT = sys.argv[1:4]
-BG = sys.argv[4] if len(sys.argv) > 4 else "#FFFFFF"
+BG = sys.argv[4] if __name__ == "__main__" and len(sys.argv) > 4 else "#FFFFFF"
 BG_RGB = np.array([int(BG[i : i + 2], 16) for i in (1, 3, 5)], dtype=np.float32) / 255
 
 W_OUT, H_OUT = 1200, 1500
@@ -275,22 +274,24 @@ def place(rgb_out, alpha, fit):
     return img.filter(ImageFilter.UnsharpMask(radius=1.6, percent=70, threshold=2))
 
 
-for n, job in JOBS.items():
-    rgb = np.asarray(Image.open(f"{IMG}/{n}.jpg").convert("RGB"), np.float32) / 255
-    stand = from_pil_l(Image.open(f"{MASKS}/{n}-i1.png").convert("L").resize((rgb.shape[1], rgb.shape[0])))
-    a, bg_img = matte(rgb, stand, job["stand"], job)
-    # un-mix the stand color from soft edges so no dark/grey fringe remains
-    if job["stand"] == "dark" and job.get("unmix", True):
-        a_safe = np.maximum(a, 0.35)[..., None]
-        fg = np.clip((rgb - (1 - a_safe) * bg_img) / a_safe, 0, 1)
-    elif job["stand"] == "dark":
-        fg = rgb
-    else:
-        # brighten by how far the pad is from white (gently), not per pixel
-        pad = float(np.median((bg_img @ np.array([0.299, 0.587, 0.114], dtype=np.float32))[a > 0.5])) if (a > 0.5).any() else 0.9
-        fg = np.clip(rgb * (0.95 / max(pad, 0.3)) ** 0.6, 0, 1)
-    fg = grade(fg, job["metal"], job.get("gamma", 1.2))
-    img = place(fg, a, job["fit"])
-    img.save(f"{OUT}/{n}.jpg", quality=92)
-    to_pil_l(a).save(f"{OUT}/{n}-alpha.png")
-    print("done", n)
+if __name__ == "__main__":
+    IMG, MASKS, OUT = sys.argv[1:4]
+    for n, job in JOBS.items():
+        rgb = np.asarray(Image.open(f"{IMG}/{n}.jpg").convert("RGB"), np.float32) / 255
+        stand = from_pil_l(Image.open(f"{MASKS}/{n}-i1.png").convert("L").resize((rgb.shape[1], rgb.shape[0])))
+        a, bg_img = matte(rgb, stand, job["stand"], job)
+        # un-mix the stand color from soft edges so no dark/grey fringe remains
+        if job["stand"] == "dark" and job.get("unmix", True):
+            a_safe = np.maximum(a, 0.35)[..., None]
+            fg = np.clip((rgb - (1 - a_safe) * bg_img) / a_safe, 0, 1)
+        elif job["stand"] == "dark":
+            fg = rgb
+        else:
+            # brighten by how far the pad is from white (gently), not per pixel
+            pad = float(np.median((bg_img @ np.array([0.299, 0.587, 0.114], dtype=np.float32))[a > 0.5])) if (a > 0.5).any() else 0.9
+            fg = np.clip(rgb * (0.95 / max(pad, 0.3)) ** 0.6, 0, 1)
+        fg = grade(fg, job["metal"], job.get("gamma", 1.2))
+        img = place(fg, a, job["fit"])
+        img.save(f"{OUT}/{n}.jpg", quality=92)
+        to_pil_l(a).save(f"{OUT}/{n}-alpha.png")
+        print("done", n)

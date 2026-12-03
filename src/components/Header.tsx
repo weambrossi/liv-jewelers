@@ -3,22 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useCart } from "./CartContext";
 
-const NAV = [
-  { href: "/pieces", label: "Pieces" },
-  { href: "/atelier", label: "Atelier" },
-  { href: "/care", label: "Care" },
-];
-
+// Orders are by request, so the header only carries the three things a visitor
+// needs: where to find the studio, how to get in touch, and how to request a piece.
 export function Header() {
   const pathname = usePathname();
-  const { count, open } = useCart();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -31,60 +22,31 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const overHero = pathname === "/" && !pastHero && !menuOpen;
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const overHero = pathname === "/" && !pastHero;
+  const current = (href: string) => (pathname === href ? "page" : undefined);
 
   return (
-    <>
-      <header
-        className={`header${overHero ? " is-over-hero" : scrolled || menuOpen ? " is-scrolled" : ""}`}
-      >
-        <div className="header-inner">
-          <div>
-            <nav className="header-nav t-label" aria-label="Main">
-              {NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="link-quiet"
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <button
-              className="header-menu-btn t-label link-quiet"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              {menuOpen ? "Close" : "Menu"}
-            </button>
-          </div>
-
-          <Link href="/" className="header-logo" aria-label="House of Livvy, home">
-            House of Livvy
+    <header className={`header${overHero ? " is-over-hero" : scrolled ? " is-scrolled" : ""}`}>
+      <div className="header-inner">
+        <nav className="header-nav t-label" aria-label="Main">
+          <Link href="/visit" className="link-quiet" aria-current={current("/visit")}>
+            Visit
           </Link>
-
-          <div className="header-right">
-            <button className="t-label link-quiet" onClick={open} aria-label={`Bag, ${count} items`}>
-              Bag ({count})
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {menuOpen && (
-        <nav id="mobile-menu" className="mobile-menu" aria-label="Main">
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/contact">Contact</Link>
         </nav>
-      )}
-    </>
+
+        <Link href="/" className="header-logo" aria-label="House of Livvy, home">
+          House of Livvy
+        </Link>
+
+        <div className="header-right t-label">
+          <Link href="/contact" className="link-quiet header-contact" aria-current={current("/contact")}>
+            Contact
+          </Link>
+          <Link href="/request" className="header-cta" aria-current={current("/request")}>
+            Request<span className="header-cta-more"> a piece</span>
+          </Link>
+        </div>
+      </div>
+    </header>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddToBag } from "@/components/AddToBag";
-import { Gallery } from "@/components/Gallery";
+import { RequestPiece } from "@/components/RequestPiece";
+import { Gallery, type GalleryShot } from "@/components/Gallery";
 import { priceLabel, ProductCard } from "@/components/ProductCard";
 import { getProduct, pieceNumber, PRODUCTS, relatedTo } from "@/lib/products";
 
@@ -26,19 +26,22 @@ export default async function ProductPage({ params }: Params) {
   if (!product) notFound();
 
   const num = pieceNumber(product.number);
-  const shots = [
-    { label: `${num} · Still life, front` },
+  // On-body shots from the admin studio fill the on-body slots; any beyond two follow at the end.
+  const worn = [...(product.worn ?? [])];
+  const shots: GalleryShot[] = [
+    { label: `${num} · Still life, front`, src: product.image, styled: product.imageStyled },
     { label: `${num} · On body`, alt: true },
     { label: `${num} · Still life, side` },
     { label: `${num} · Detail` },
     { label: `${num} · On body, scale`, alt: true },
-  ];
+  ].map((s) => (s.alt && worn.length ? { ...s, src: worn.shift(), styled: true } : s));
+  shots.push(...worn.map((src, i) => ({ label: `${num} · On body ${i + 3}`, src, styled: true })));
   const related = relatedTo(product);
 
   return (
     <div className="wrap">
       <div className="pdp">
-        <Gallery shots={shots} image={product.image} alt={product.type} />
+        <Gallery shots={shots} alt={product.type} />
 
         <div className="pdp-info">
           <p className="t-label muted" style={{ margin: "0 0 12px" }}>
@@ -53,10 +56,10 @@ export default async function ProductPage({ params }: Params) {
           </p>
           <p style={{ margin: "28px 0 0" }}>{product.description}</p>
 
-          <AddToBag product={product} />
+          <RequestPiece product={product} />
 
           <p className="t-ui muted" style={{ margin: "0 0 32px" }}>
-            Free shipping · 30-day returns · Gift wrap available
+            Made to order · Free shipping · Gift wrap available
           </p>
 
           <details className="acc">
