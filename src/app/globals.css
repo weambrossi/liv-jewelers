@@ -1,11 +1,22 @@
-/* Tokens from docs/visual-identity.md */
+/* Deep green theme. Token names come from docs/visual-identity.md, where the
+   site was bone on ink: --bone is still "the page background" and --ink
+   "the main text", now deep green and ivory. */
 :root {
-  --bone: #f4f1ec;
-  --ink: #1a1918;
-  --muted: #6b665f;
-  --line: #ddd6cb;
-  --green: #0f2a24;
-  --well: #ebe6de; /* image placeholder fill, a step darker than bone */
+  --bone: #062a1d; /* page background */
+  --ink: #f3eee2; /* main text */
+  --muted: #a8b6a4; /* secondary text, 7:1 on the background */
+  --line: #24473a; /* hairlines */
+  --green: #c9a66b; /* accent: primary buttons and focus ring, now gold */
+  --well: #0c3426; /* image placeholder fill, a step lighter than the background */
+
+  /* Homepage hero */
+  --hh-bg: #062a1d;
+  --hh-bg-light: #0d3a29;
+  --hh-ink: #f3eee2;
+  --hh-mark: #f6f1e4;
+  --hh-sage: #dde3cc; /* "Livvy" */
+  --hh-gold: #c9a66b; /* gold text */
+  --hh-gold-line: #c49d5e; /* hairlines and curves */
 
   --content: 1120px;
   --pad: 40px;
@@ -256,7 +267,7 @@ textarea.input {
   color: var(--muted);
 }
 .ph-alt {
-  background: #e3ddd3;
+  background: #123d2d;
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -310,11 +321,24 @@ textarea.input {
   gap: 28px;
 }
 .header-logo {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 11;
   font-weight: 500;
-  font-size: 24px;
-  letter-spacing: 0.28em;
-  padding-left: 0.28em; /* balances trailing letter-spacing */
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em; /* balances trailing letter-spacing */
+  white-space: nowrap;
+  transition: opacity 200ms var(--ease);
+}
+/* Homepage: header floats over the hero, the big wordmark stands in for the logo. */
+.header.is-over-hero {
+  background: transparent;
+  color: var(--hh-ink);
+}
+.header.is-over-hero .header-logo {
+  opacity: 0;
+  pointer-events: none;
 }
 .header-right {
   display: flex;
@@ -331,7 +355,9 @@ textarea.input {
     display: inline-block;
   }
   .header-logo {
-    font-size: 20px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
   }
 }
 
@@ -650,25 +676,308 @@ textarea.input {
 }
 
 /* ---------- Home ---------- */
-.hero {
+.hh {
   position: relative;
-  height: calc(100svh - var(--header-h));
-  min-height: 480px;
-  max-height: 1000px;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  min-height: 100svh;
+  max-height: 1100px;
+  overflow: hidden;
+  color: var(--hh-ink);
+  background:
+    radial-gradient(ellipse 60% 70% at 52% 42%, var(--hh-bg-light), transparent 70%),
+    var(--hh-bg);
 }
-.hero-media {
+.hh-hand {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: min(760px, 70vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hh-hand canvas {
+  display: block;
+  width: 100%;
   height: 100%;
 }
-.hero-cta {
+/* Wordmark: HOUSE tight against the left of the head, Livvy clear of it on the right. */
+.hh-mark {
   position: absolute;
-  left: var(--pad);
-  bottom: 40px;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--hh-mark);
+  pointer-events: none;
+  user-select: none;
 }
-.hero .ph-label {
-  left: auto;
+.hh-mark > span {
+  position: absolute;
+  white-space: nowrap;
+}
+/* Tall, condensed Didone: Bodoni Moda at display size, narrowed. */
+.hh-house {
+  left: 3vw;
+  top: calc(var(--header-h) + 6vh);
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 96;
+  font-weight: 640;
+  font-size: clamp(120px, 19vw, 340px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transform: scaleX(0.56);
+  transform-origin: 0 0;
+}
+.hh-of {
+  left: 14vw;
+  top: calc(var(--header-h) + 6vh + 14.4vw);
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(56px, 7.5vw, 130px);
+  color: var(--hh-gold);
+}
+.hh-livvy {
+  left: 59.5vw;
+  top: 41%;
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(110px, 16.6vw, 300px);
+  letter-spacing: -0.02em;
+  color: var(--hh-sage);
+}
+.hh-curves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--hh-gold-line);
+  stroke-width: 1.2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.hh-curves path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hh-tagline,
+.hh-intro,
+.hh-cats {
+  position: absolute;
+  z-index: 2;
+}
+.hh-tagline {
+  top: calc(var(--header-h) + 12vh);
   right: var(--pad);
-  bottom: 40px;
+  margin: 0;
+  padding-top: 34px;
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }
+.hh-tagline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  border-top: 2px solid var(--hh-gold);
+}
+
+.hh-intro {
+  left: var(--pad);
+  bottom: 56px;
+}
+.hh-lede {
+  margin: 0 0 28px;
+  font-family: var(--font-editorial), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Understated text link with a gold underline; replaces the pill button. */
+.hh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 56px 14px 0;
+  border-bottom: 2px solid var(--hh-gold);
+  white-space: nowrap;
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  transition: gap 300ms var(--ease);
+}
+.hh-link:hover {
+  gap: 24px;
+}
+
+.hh-cats {
+  right: var(--pad);
+  bottom: 56px;
+  display: flex;
+  gap: 22px;
+}
+.hh-cats a {
+  font-family: var(--font-inter), var(--font-sans), system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 200ms var(--ease);
+}
+.hh-cats a:hover {
+  color: var(--hh-gold);
+}
+/* Narrower laptops: a single row would run into the bust's shoulder. */
+@media (max-width: 1360px) {
+  .hh-cats {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+}
+.hh-arrow {
+  flex: none;
+  transition: transform 300ms var(--ease);
+}
+
+/* Earrings section headline and copy. */
+.hh-heading {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-variation-settings: "opsz" 48;
+  font-weight: 500;
+  font-size: clamp(36px, 3.8vw, 52px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.hh-body {
+  margin: 20px 0 32px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hh-ear {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  min-height: 100svh;
+  max-height: 1100px;
+  overflow: hidden;
+  color: var(--hh-ink);
+  background:
+    radial-gradient(ellipse 50% 60% at 32% 50%, var(--hh-bg-light), transparent 70%),
+    var(--hh-bg);
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+}
+.hh-ear-head {
+  position: relative;
+  height: 100%;
+  min-height: 620px;
+}
+.hh-ear-head canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hh-ear-text {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  padding: 0 var(--pad);
+}
+.footer-credits {
+  grid-column: 1 / -1;
+  margin: 16px 0 0;
+  font-size: 11px;
+}
+
+@media (max-width: 860px) {
+  .hh {
+    max-height: none;
+  }
+  .hh-hand {
+    width: 100%;
+    top: 8%;
+    bottom: 0;
+  }
+  .hh-house {
+    left: var(--pad);
+    top: calc(var(--header-h) + 8px);
+    font-size: 34vw;
+  }
+  .hh-of {
+    left: calc(var(--pad) + 26vw);
+    top: calc(var(--header-h) + 24vw);
+    font-size: 14vw;
+  }
+  .hh-livvy {
+    left: auto;
+    right: var(--pad);
+    top: calc(var(--header-h) + 26vw);
+    font-size: 25vw;
+  }
+  .hh-curves {
+    display: none;
+  }
+  .hh-tagline {
+    top: calc(var(--header-h) + 52vw);
+    left: var(--pad);
+    right: auto;
+    font-size: 10px;
+    padding-top: 0;
+  }
+  .hh-tagline::before {
+    display: none;
+  }
+  .hh-intro {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 32px;
+  }
+  .hh-lede {
+    margin-bottom: 18px;
+    font-size: 34px;
+  }
+  .hh-heading {
+    font-size: 32px;
+  }
+  .hh-body {
+    max-width: 300px;
+    margin: 12px 0 20px;
+  }
+  .hh-ear {
+    grid-template-columns: 1fr;
+    align-items: start;
+    max-height: none;
+    padding-bottom: 48px;
+  }
+  .hh-ear-head {
+    min-height: 0;
+    height: 62svh;
+  }
+  /* Categories live on the Pieces page; the hero stays to wordmark, hand and one button. */
+  .hh-cats {
+    display: none;
+  }
+}
+
 
 .spotlight {
   display: grid;
@@ -887,4 +1196,202 @@ textarea.input {
 .card-photo:hover .photo img,
 .card-photo:focus-visible .photo img {
   transform: scale(1.04);
+}
+
+/* ---------- Filter bar (home grid) ---------- */
+.fbar {
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+.fbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 0;
+}
+.fbar-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.fbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--muted);
+  transition: color 200ms var(--ease);
+}
+.fbar-btn:hover,
+.fbar-btn[aria-expanded="true"],
+.fbar-btn[data-active] {
+  color: var(--ink);
+}
+.fbar-chev {
+  transition: transform 200ms var(--ease);
+}
+.fbar-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.fbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.fbar-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.fbar-sort select {
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 6px 18px 6px 0;
+  cursor: pointer;
+}
+.fbar-sort .fbar-chev {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+.fbar-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 0 20px;
+}
+.fbar-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  transition: border-color 200ms var(--ease);
+}
+.fbar-opt:hover:not(:disabled),
+.fbar-opt[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+.fbar-opt:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fbar-box {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+}
+.fbar-opt[aria-pressed="true"] .fbar-box {
+  background: var(--ink);
+}
+.fbar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0 0 16px;
+}
+.fbar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--well);
+}
+.fbar-empty {
+  padding: 64px 0;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .fbar-groups {
+    gap: 4px 20px;
+  }
+  .fbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Home grid: full-width, organic shapes ---------- */
+.shop-wrap {
+  padding: 0 var(--pad);
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 72px);
+  row-gap: 72px;
+  padding-bottom: 80px; /* room for the lowered middle column */
+}
+/* Lower the middle column so rows read as a loose arrangement, not a table. */
+.shop-grid > :nth-child(3n + 2) {
+  margin-top: 80px;
+}
+.card-blob {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.card-blob .photo {
+  background: #fff;
+}
+.card-blob .photo img {
+  transform: scale(var(--zoom, 1));
+}
+.card-photo:hover .card-blob .photo img,
+.card-photo:focus-visible .card-blob .photo img {
+  transform: scale(calc(var(--zoom, 1) * 1.05));
+}
+.card-blob .ph-label {
+  left: 50%;
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+  white-space: nowrap;
+}
+.shop-grid .card-meta {
+  margin-top: 16px;
+  padding: 0 8%;
+}
+@media (max-width: 1024px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 0;
+  }
+  .shop-grid > :nth-child(3n + 2) {
+    margin-top: 0;
+  }
+  .shop-grid > :nth-child(2n) {
+    margin-top: 56px;
+  }
+}
+@media (max-width: 640px) {
+  .shop-wrap {
+    padding: 0 16px;
+  }
+  .shop-grid {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
+  .shop-grid > :nth-child(2n) {
+    margin-top: 0;
+  }
 }

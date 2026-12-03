@@ -16,21 +16,29 @@ export function Header() {
   const { count, open } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      // On the homepage the header sits over the hero until the hero scrolls away.
+      setPastHero(window.scrollY > window.innerHeight * 0.85);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const overHero = pathname === "/" && !pastHero && !menuOpen;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
-      <header className={`header${scrolled || menuOpen ? " is-scrolled" : ""}`}>
+      <header
+        className={`header${overHero ? " is-over-hero" : scrolled || menuOpen ? " is-scrolled" : ""}`}
+      >
         <div className="header-inner">
           <div>
             <nav className="header-nav t-label" aria-label="Main">
@@ -55,8 +63,8 @@ export function Header() {
             </button>
           </div>
 
-          <Link href="/" className="header-logo" aria-label="Liv, home">
-            LIV
+          <Link href="/" className="header-logo" aria-label="House of Livvy, home">
+            House of Livvy
           </Link>
 
           <div className="header-right">

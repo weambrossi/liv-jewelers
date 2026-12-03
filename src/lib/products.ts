@@ -3,6 +3,9 @@
 
 export type Category = "rings" | "earrings" | "necklaces" | "bracelets";
 
+export type Metal = "sterling-silver" | "gold-vermeil" | "solid-gold";
+export type Stone = "set-stones" | "pearl" | "none";
+
 export type OptionSet = {
   label: string; // "Size", "Length"
   values: string[];
@@ -15,6 +18,8 @@ export type Product = {
   type: string; // what the piece is, shown under the name
   tone: "silver" | "gold";
   category: Category;
+  metal: Metal; // placeholder until materials are confirmed per piece
+  stones: Stone[];
   price: number; // USD, whole dollars
   description: string;
   details: string[];
@@ -31,6 +36,18 @@ export const CATEGORIES: { id: Category; label: string }[] = [
   { id: "bracelets", label: "Bracelets" },
 ];
 
+export const METALS: { id: Metal; label: string }[] = [
+  { id: "sterling-silver", label: "Sterling silver" },
+  { id: "gold-vermeil", label: "Gold vermeil" },
+  { id: "solid-gold", label: "Solid gold" },
+];
+
+export const STONES: { id: Stone; label: string }[] = [
+  { id: "set-stones", label: "Set stones" },
+  { id: "pearl", label: "Pearl" },
+  { id: "none", label: "Plain metal" },
+];
+
 const NAME = "[Name]";
 const RING_SIZES: OptionSet = { label: "Size", values: ["5", "6", "7", "8", "9"] };
 const CHAIN_LENGTHS: OptionSet = { label: "Length", values: ['18"', '20"', '22"'] };
@@ -43,6 +60,8 @@ export const PRODUCTS: Product[] = [
     type: "Figaro chain",
     tone: "silver",
     category: "necklaces",
+    metal: "sterling-silver",
+    stones: ["none"],
     price: 180,
     description: "Classic figaro pattern: three short links, then one long. Worn alone or under a pendant.",
     details: ["[Metal]", "[Width] mm links", "Lobster clasp"],
@@ -56,6 +75,8 @@ export const PRODUCTS: Product[] = [
     type: "Charm bracelet",
     tone: "silver",
     category: "bracelets",
+    metal: "sterling-silver",
+    stones: ["pearl", "set-stones"],
     price: 150,
     description: "Fine cable chain with seven small charms: cross, star, heart, moon, two pearls and a bezel-set stone.",
     details: ["[Metal]", "Freshwater pearls [confirm]", "Adjustable with extender chain", "Lobster clasp"],
@@ -68,6 +89,8 @@ export const PRODUCTS: Product[] = [
     type: "Halo ring",
     tone: "silver",
     category: "rings",
+    metal: "sterling-silver",
+    stones: ["set-stones"],
     price: 320,
     description: "Princess-cut center stone framed by a halo of small rounds, on a pavé band.",
     details: ["[Metal]", "[Stone] center, [size] mm", "Pavé halo and band"],
@@ -81,6 +104,8 @@ export const PRODUCTS: Product[] = [
     type: "Heart pavé studs",
     tone: "silver",
     category: "earrings",
+    metal: "sterling-silver",
+    stones: ["set-stones"],
     price: 240,
     description: "Heart-shaped studs set edge to edge with small round stones.",
     details: ["[Metal]", "[Stone]", "[Size] mm", "Push backs"],
@@ -93,6 +118,8 @@ export const PRODUCTS: Product[] = [
     type: "Heart eternity band",
     tone: "silver",
     category: "rings",
+    metal: "sterling-silver",
+    stones: ["set-stones"],
     price: 280,
     description: "A full circle of heart-cut stones, each held by three prongs.",
     details: ["[Metal]", "[Stone], heart cut", "Full eternity setting"],
@@ -106,6 +133,8 @@ export const PRODUCTS: Product[] = [
     type: "Emerald-cut studs",
     tone: "silver",
     category: "earrings",
+    metal: "sterling-silver",
+    stones: ["set-stones"],
     price: 260,
     description: "Single step-cut stones in four-prong basket settings.",
     details: ["[Metal]", "[Stone], emerald cut, [size] mm", "Push backs"],
@@ -118,6 +147,8 @@ export const PRODUCTS: Product[] = [
     type: "Baguette cushion studs",
     tone: "gold",
     category: "earrings",
+    metal: "gold-vermeil",
+    stones: ["set-stones"],
     price: 340,
     description: "Cushion-shaped studs with two rows of baguettes inside a border of round stones.",
     details: ["[Metal]", "[Stone], baguette and round", "[Size] mm", "Screw backs [confirm]"],
@@ -130,6 +161,8 @@ export const PRODUCTS: Product[] = [
     type: "Solitaire studs",
     tone: "gold",
     category: "earrings",
+    metal: "gold-vermeil",
+    stones: ["set-stones"],
     price: 190,
     description: "One round stone in a four-prong setting. Small enough for every day.",
     details: ["[Metal]", "[Stone], round, [size] mm", "Push backs"],
@@ -142,6 +175,8 @@ export const PRODUCTS: Product[] = [
     type: "[Type]",
     tone: "gold",
     category: "necklaces",
+    metal: "gold-vermeil",
+    stones: [],
     price: 0,
     description: "[Description]",
     details: ["[Metal]", "[Dimensions]"],
@@ -154,6 +189,8 @@ export const PRODUCTS: Product[] = [
     type: "[Type]",
     tone: "gold",
     category: "bracelets",
+    metal: "gold-vermeil",
+    stones: [],
     price: 0,
     description: "[Description]",
     details: ["[Metal]", "[Dimensions]"],
@@ -166,6 +203,8 @@ export const PRODUCTS: Product[] = [
     type: "[Type]",
     tone: "gold",
     category: "rings",
+    metal: "gold-vermeil",
+    stones: [],
     price: 0,
     description: "[Description]",
     details: ["[Metal]", "[Dimensions]"],
@@ -178,6 +217,8 @@ export const PRODUCTS: Product[] = [
     type: "[Type]",
     tone: "gold",
     category: "necklaces",
+    metal: "gold-vermeil",
+    stones: [],
     price: 0,
     description: "[Description]",
     details: ["[Metal]", "[Dimensions]"],
@@ -186,7 +227,6 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const SPOTLIGHT_SLUG = "halo-ring";
-export const HOME_SELECTION = ["heart-pave-studs", "heart-eternity-band", "baguette-cushion-studs", "emerald-cut-studs"];
 
 export function getProduct(slug: string) {
   return PRODUCTS.find((p) => p.slug === slug);

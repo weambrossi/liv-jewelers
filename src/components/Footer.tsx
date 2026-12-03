@@ -21,7 +21,18 @@ export function Footer() {
           ))}
         </nav>
         <p className="t-ui muted" style={{ margin: 0 }}>
-          © {new Date().getFullYear()} Liv
+          © {new Date().getFullYear()} House of Livvy
+        </p>
+        <p className="t-ui muted footer-credits">
+          Hand hologram adapted from{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Hand,_fingers_-_back.jpg" className="link-quiet">
+            a photo by Genusfotografen (Tomas Gunnarsson)
+          </a>
+          ,{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0" className="link-quiet">
+            CC BY-SA 4.0
+          </a>
+          . {/* Profile photo credit goes here once its source is confirmed. */}
         </p>
       </div>
     </footer>
